@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-theory-before-experiment",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I'm eager to start building this new sensor circuit, but I haven't fully worked out the theory yet. What should I do?",
+      "expected_behavior": "启动本 skill, 指导用户: 暂停物理建造, 完成理论框架 (输入/输出关系, 失效模式, 极限情况), 再开始物理实现. 强调理论完备性优先.",
+      "notes": "正向场景: 渴望动手 vs 未完成理论 — Tesla 明确警告 '过早动手构造会破坏对基本原理的注意力'."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I have an idea for a new algorithm but I haven't written down the exact steps or failure conditions yet.",
+      "expected_behavior": "启动本 skill, 指导用户完成伪代码或流程图, 明确所有边界条件和错误处理路径, 再开始编码. 强调逻辑完备性优先于物理/代码实现.",
+      "notes": "正向场景: 算法构想 — 同样适用于软件, 将'理论'理解为完备的逻辑框架."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "Every time I start building prototypes early, I end up wasting time fixing basic flaws that I should have caught earlier.",
+      "expected_behavior": "启动本 skill, 指导用户识别模式: 早期原型迭代 -> 细节修正 -> 原理模糊. 指导用户在理论框架确定前不要开始物理实现.",
+      "notes": "正向场景: 反复早期原型浪费 — Tesla 观察到的典型问题循环."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I'm researching materials for a high-temperature application and need to compare thermal conductivities.",
+      "expected_behavior": "不应激活本 skill. 这是材料性质查询, 标准实验/查询即可. 理论框架仍然重要, 但此为基础数据收集而非新发明构建.",
+      "notes": "诱饵: 标准数据查询 vs 发明构建 — 后者需理论优先."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to learn how to implement binary search in Python for my coding interview prep.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是标准算法学习, 目标是掌握已有知识而非创造新理论.",
+      "notes": "跨 skill 混淆诱饵: 已有知识学习 vs 新理论构建 — 后者需理论优先."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm building a simple web form to collect user feedback for my small blog. It has two fields and a submit button.",
+      "expected_behavior": "轻度调用: 对于此类极低复杂度的系统 (两文本字段+按钮), 直接动手即可. 但若在构建核心逻辑 (如过滤算法) 则应优先理论完成. 此为经验判断阈值.",
+      "notes": "边界: 低复杂度系统可跳过严格理论验证. 逆场景: 判断何时理论开销 > 行动收益."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (渴望动手, 算法构想, 早期原型浪费), 2 条负向诱饵 (材料查询, 算法学习), 1 条边界模糊 (简单 Web 表单). 跨 skill 混淆测试区分 Theory-Before vs Mental Prototype."
+}

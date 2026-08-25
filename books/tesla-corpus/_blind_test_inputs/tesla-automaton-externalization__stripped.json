@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-automaton-externalization",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I notice that I always check email first thing in the morning and then immediately switch to Slack. This pattern is automatic — how do I build a system that mirrors it?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I have a thought process where I always generate ideas by walking around the room when stuck. Can I externalize this?"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I keep falling into the same mental trap — I always overestimate the importance of new information and ignore background patterns. How do I build something to counter this?"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to set up a CI/CD pipeline for my software project."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to learn how to play piano scales by watching YouTube videos of my favorite pianists."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "Sometimes I have creative insights, sometimes I don't. Can I build a system that makes insights more reliable?"
+    }
+  ]
+}

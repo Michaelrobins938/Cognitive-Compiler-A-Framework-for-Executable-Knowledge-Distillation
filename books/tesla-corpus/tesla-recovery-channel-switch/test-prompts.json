@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-recovery-channel-switch",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I'm mentally exhausted with this coding problem. I want to take a nap but I have a deadline.",
+      "expected_behavior": "启动本 skill, 指导用户: 不要休息, 而是立即切换到完全不同的任务 (如整理桌面, 回复邮件). 30分钟后返回原问题.",
+      "notes": "正向场景: 经典 Tesla '安全阀'机制 — 切换而非休息."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I've been staring at the same code for 3 hours and I keep finding new bugs but fixing old ones.",
+      "expected_behavior": "启动本 skill, 指导用户立即切换到另一个完全不同的问题类型, 让潜意识重组.",
+      "notes": "正向场景: 持续同一任务无进展 — Tesla 的 'involuntary switch' 信号."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I feel like I'm 'used up' mentally but I can't stop working on this.",
+      "expected_behavior": "启动本 skill, 强调 Tesla 的 'safety device': 允许30分钟短暂崩溃然后强制切换.",
+      "notes": "正向场景: 耗尽感 — Tesla 的核心恢复机制."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I have a broken leg and need to rest until it heals.",
+      "expected_behavior": "不应激活本 skill. 这是物理伤害需要真正的休息, 不是心理切换.",
+      "notes": "诱饵: Tesla 的切换机制不适用于身体伤害."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to amplify weak signals in my electrical circuit.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-resonance-magnification 或 tesla-trigger-not-cause. 这是电气工程问题, 不是认知恢复.",
+      "notes": "跨 skill 混淆诱饵: 信号放大 vs 认知切换."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm in the middle of a critical presentation and I'm losing focus.",
+      "expected_behavior": "不应调用本 skill — 演示中途切换任务会损害专业表现. 建议短暂深呼吸或喝水. Tesla 的切换机制适用于非公开场合.",
+      "notes": "边界: 公开场合不适合切换. 逆场景检验."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (exhausted coder, 3-hour stagnation, feeling used up), 2 条负向诱饵 (physical injury, electrical circuit), 1 条边界模糊 (presentation focus). 跨 skill 混淆测试区分恢复切换 vs 信号放大."
+}

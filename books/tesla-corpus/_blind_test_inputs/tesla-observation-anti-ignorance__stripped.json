@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-observation-anti-ignorance",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I keep making the same mistake in my projects but I don't know why it keeps happening."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I had a strong feeling about this decision but I can't explain where it came from."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I noticed I wasn't paying attention when the critical error occurred in the system log."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to know the boiling point of water at sea level."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to build a recommendation system that predicts user preferences based on past behavior."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm driving in heavy traffic and suddenly feel anxious but I don't know why."
+    }
+  ]
+}

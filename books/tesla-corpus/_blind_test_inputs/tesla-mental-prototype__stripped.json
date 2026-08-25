@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-mental-prototype",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I have this idea for a new kind of motor that can run without brushes. How should I go about building it?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I keep getting stuck when I try to build prototypes quickly. I have an invention idea but I need to show progress fast."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I'm designing a new kind of engine. I have all these components but I don't know how they fit together."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to know if I can use this new material in my engine design."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to build a robot that can navigate rooms autonomously using sensors."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I need to design a simple water valve for my garden irrigation system. It's a one-off project with a $50 budget."
+    }
+  ]
+}

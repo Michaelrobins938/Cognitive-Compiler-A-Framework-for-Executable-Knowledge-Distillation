@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "tesla-analogy-natural-to-engineered",
+    "description": "Call when user faces an unfamiliar engineering problem and wants to use natural phenomena as design templates. Detects: \"How does nature solve this?\", \"What natural system does this resemble?\" Do NOT call when the target domain has well-established engineering practices."
+  },
+  {
+    "slug": "tesla-automaton-externalization",
+    "description": "Call when user discovers a pattern in their own thinking/behavior and wants to build a system that mirrors it. Detects: \"I notice I always do X when Y happens\", \"My thought process follows a pattern\", \"I keep falling into the same trap\". Do NOT call for pure AI/ML projects where the goal is novel intelligence."
+  },
+  {
+    "slug": "tesla-avoid-premature-concretization",
+    "description": "Call when user is about to build a physical prototype too early, before the governing principle is clear. Detects: 'let me just build a quick version,' 'I'll iterate as I go.' Do NOT call for simple one-off tasks where prototyping cost is trivial. Key trigger: user says they want to 'prototype first, think later.'"
+  },
+  {
+    "slug": "tesla-chrono-priority",
+    "description": "Call when user faces a dispute over invention priority or intellectual ownership. Detects: \"They claim they invented it first\", \"I published this earlier\", \"Let's check the timeline.\" Do NOT call for subjective quality judgments or when documentation is unavailable."
+  },
+  {
+    "slug": "tesla-dematerializing-ideal",
+    "description": "Call when user needs to unify conflicting priorities or establish a shared organizing principle. Detects: \"We have too many competing priorities\", \"Different teams want different things\". Do NOT call for personal goal-setting where no group alignment is needed."
+  },
+  {
+    "slug": "tesla-instinct-check",
+    "description": "Call when user faces expert disagreement and must decide whether to trust their trained intuition or defer to authority. Detects: \"My gut says X but everyone says Y\"; \"I feel this is wrong but the expert disagrees\"; \"I can't explain why but I know this won't work.\" Do NOT call when user lacks domain experience or when stakes are life-critical (medical, structural, safety)."
+  },
+  {
+    "slug": "tesla-mental-prototype",
+    "description": "Call when user is starting a complex creative/engineering/design project and risks rushing to build too early. Detects trigger phrases: \"how do I build,\" \"let me just try it,\" \"I have an idea for,\" \"I'll prototype quickly.\" Do NOT call for simple tasks with low novelty or when the physical system is too complex to mentally simulate (aerospace, medical devices without simulation tools). Key trigger: user says they want to \"build something\" without theory grounding."
+  },
+  {
+    "slug": "tesla-never-build-crude",
+    "description": "Call when user is tempted to build a quick-and-dirty prototype without completing the mental design first. Detects: \"I'll just build a quick version\", \"Prototype first, think later\". Do NOT call for exploratory tinkering where learning from failure is the goal."
+  },
+  {
+    "slug": "tesla-observation-anti-ignorance",
+    "description": "Call when user is making decisions based on incomplete information or noticing they're 'not paying attention' to important signals. Detects: \"I didn't notice that\", \"I should have seen that coming\", \"I wasn't paying attention.\" Do NOT call for routine monitoring where attention is already high."
+  },
+  {
+    "slug": "tesla-observe-inner-outer",
+    "description": "Call when user notices their thoughts/feelings seem to arise from external stimuli or patterns, and wants to trace this chain. Detects: \"I notice my thoughts follow patterns\", \"I always react the same way to X\", \"I'm a reflex automaton.\" Do NOT call for standard psychological analysis without domain context."
+  },
+  {
+    "slug": "tesla-recovery-channel-switch",
+    "description": "Call when user is mentally exhausted and considering rest. Detects: \"I'm burned out\", \"I need a break\", \"I can't focus anymore.\" Do NOT call when user has physical illness requiring rest, or when switching would cause project delays."
+  },
+  {
+    "slug": "tesla-resonance-magnification",
+    "description": "Call when user wants to amplify weak signals or energy through resonant tuning. Detects: \"Need massive output from tiny input\", \"Find frequency that makes it resonate\", \"Amplify weak signal exponentially\". Do NOT call for non-resonant systems or when energy efficiency is irrelevant."
+  },
+  {
+    "slug": "tesla-self-control-training",
+    "description": "Call when user wants to build self-discipline as a trainable skill. Detects: \"I want to build discipline\", \"I can't stick to my commitments\", \"I keep giving in to impulses\". Do NOT call for acute addiction crisis or when professional help is needed."
+  },
+  {
+    "slug": "tesla-theory-before-experiment",
+    "description": "Call when user is considering building a prototype before completing theoretical understanding. Detects: \"Let me try building this now\", \"I'll just tinker and see.\" Do NOT call for exploratory prototyping where the goal is learning from failure."
+  },
+  {
+    "slug": "tesla-trigger-not-cause",
+    "description": "Call when user is analyzing a system where a small input produces a disproportionate effect, or when they need to identify leverage points. Detects: \"why is this so sensitive?\", \"where is the leverage point?\", \"what's causing this amplification?\". Do NOT call for linear systems where input scales proportionally with output."
+  }
+]

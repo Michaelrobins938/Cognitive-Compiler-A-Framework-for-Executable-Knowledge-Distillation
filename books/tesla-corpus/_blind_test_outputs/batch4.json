@@ -1,0 +1,146 @@
+[
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "should-trigger-01",
+    "prompt": "I notice that whenever I see a certain person in the hallway, I immediately feel anxious. I need to understand why.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User notices their feelings (anxiety) arise from an external stimulus (seeing a person) and wants to trace the chain — matches the core trigger."
+  },
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "should-trigger-02",
+    "prompt": "I keep having sudden insights about my project when I'm in the shower. What's triggering this?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User notices a thought pattern (insights) triggered by an external context (shower) and wants to trace the cause."
+  },
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "should-trigger-03",
+    "prompt": "I notice I always get excited and start working when someone mentions a deadline, but drained when I see my to-do list.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User observes their reactions always follow a pattern tied to specific external stimuli, directly matching 'I always react the same way to X.'"
+  },
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I have a stomach ache and I'm wondering what I ate for lunch.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "This is physical symptom tracing, not a thought/feeling pattern arising from external stimuli — no skill in the 15 is a good fit."
+  },
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to set up a notification system that tracks user engagement on my website.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "This is a routine monitoring/engineering task, not inner-outer thought pattern observation — no skill fits."
+  },
+  {
+    "skill_under_test": "tesla-observe-inner-outer",
+    "test_id": "edge-01",
+    "prompt": "I'm in a public place and suddenly think 'this person is looking at me' but I can't verify if it's true.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Borderline, but user notices a thought arising in response to an external stimulus and is uncertain — fits tracing the inner-outer chain."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "should-trigger-01",
+    "prompt": "I'm mentally exhausted with this coding problem. I want to take a nap but I have a deadline.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User is mentally exhausted and considering rest — direct match for the trigger description."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "should-trigger-02",
+    "prompt": "I've been staring at the same code for 3 hours and I keep finding new bugs but fixing old ones.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Diminishing returns and mental fatigue from prolonged focus — indicates mental exhaustion needing a channel switch."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "should-trigger-03",
+    "prompt": "I feel like I'm 'used up' mentally but I can't stop working on this.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Explicit statement of mental exhaustion — core trigger."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I have a broken leg and need to rest until it heals.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Physical injury requiring rest — the skill's exclusion clause explicitly says do NOT call for physical illness."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to amplify weak signals in my electrical circuit.",
+    "would_trigger": false,
+    "if_not_then_what": "tesla-resonance-magnification",
+    "reason": "Seeking to amplify weak electrical signals through tuning — clear match for resonance-magnification."
+  },
+  {
+    "skill_under_test": "tesla-recovery-channel-switch",
+    "test_id": "edge-01",
+    "prompt": "I'm in the middle of a critical presentation and I'm losing focus.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Mental fatigue is present but the skill's exclusion clause says do NOT call when switching would cause project delays/delivery risk."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "should-trigger-01",
+    "prompt": "I need to detect incredibly weak radio signals from deep space but my equipment is too noisy.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Amplifying a weak signal buried in noise is the canonical use case for resonance-magnification."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "should-trigger-02",
+    "prompt": "My sensor outputs a tiny voltage change when the target chemical is present, but it's lost in the noise. How do I amplify it?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Need to amplify a tiny signal against noise — direct match for the skill's core function."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "should-trigger-03",
+    "prompt": "I want to transmit power wirelessly across a room with minimal loss.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Wireless power transfer with minimal loss is achieved through resonant coupling — central to resonance-magnification."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I need to amplify an audio signal from my microphone to drive a speaker.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Standard linear audio amplification is well-established engineering — skill's exclusion says do NOT call for non-resonant systems."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I'm trying to understand quantum entanglement in my physics research.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Understanding a physics concept is not about amplifying weak signals through resonant tuning — no skill fits."
+  },
+  {
+    "skill_under_test": "tesla-resonance-magnification",
+    "test_id": "edge-01",
+    "prompt": "I need to filter out 60Hz hum from my biomedical signal recording.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Filtering noise is a signal-processing task, not resonance-based amplification of a weak signal — no skill fits cleanly."
+  }
+]

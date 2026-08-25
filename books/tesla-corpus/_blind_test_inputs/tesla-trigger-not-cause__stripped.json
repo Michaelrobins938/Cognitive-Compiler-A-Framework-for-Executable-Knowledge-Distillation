@@ -1,0 +1,21 @@
+{
+  "skill": "tesla-trigger-not-cause",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "In my product, a tiny UI tweak causes a massive user behavior shift. How do I find what's really driving this?"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I doubled my ad spend and got double the traffic. What's the cause?"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I built a resonant circuit and it amplifies signals at 1MHz."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "A single review causes my app store rating to crash. Is this a trigger?"
+    }
+  ]
+}

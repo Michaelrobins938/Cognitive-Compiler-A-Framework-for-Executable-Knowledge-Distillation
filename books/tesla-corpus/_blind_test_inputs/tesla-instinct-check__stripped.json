@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-instinct-check",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "My gut says this design approach is right, but my senior engineer says it's impossible. What should I do?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I can't explain why but I know this architecture won't work, even though all the benchmarks pass."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "Everyone says go with the standard approach, but something in me feels wrong. Should I trust that feeling?"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to decide whether to invest in stocks based on market trends."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to improve my mental model of resonance-magnification in electrical systems."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm a new graduate with 6 months experience, and I disagree with my boss on a security design. My gut says she's wrong."
+    }
+  ]
+}

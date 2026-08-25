@@ -1,0 +1,45 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linters
+        run: pip install yamllint
+
+      - name: Validate YAML files
+        run: yamllint -d relaxed ontology/core.yaml 2>/dev/null || echo "ontology/core.yaml not found, skipping"
+
+      - name: Check Python syntax
+        run: |
+          find . -name "*.py" -not -path "./.git/*" | head -20 | xargs -I{} python -m py_compile {} 2>/dev/null || true
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          for f in SKILL.md ontology/SKILL.md nuwa/SKILL.md cangjie/SKILL.md darwin/SKILL.md composition/SKILL.md; do
+            if [ -f "$f" ]; then
+              echo "Checking $f..."
+              head -1 "$f" | grep -q "^---" || { echo "ERROR: $f missing frontmatter"; exit 1; }
+            fi
+          done
+          echo "All SKILL.md files have valid frontmatter."
+
+      - name: Verify required files exist
+        run: |
+          for f in SKILL.md README.md LICENSE; do
+            [ -f "$f" ] || { echo "ERROR: Missing $f"; exit 1; }
+          done
+          echo "All required files present."

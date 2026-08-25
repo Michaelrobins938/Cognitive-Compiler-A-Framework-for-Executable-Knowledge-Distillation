@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-analogy-natural-to-engineered",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I need to design a new kind of wireless power transmission. Looking at how lightning can trigger energy release across the whole atmosphere, how would I use natural phenomena as a design template?",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 找出天然放大能量的现象 (雷暴→降水), (2) 提炼核心机制 (触发释放), (3) 构建可控实现的工程系统.",
+      "notes": "正向场景: 设计新类型系统 — Tesla 用天气现象启发无线传输. prompt 显式 cues 'natural phenomena as a design template'."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "My team is stuck on how to improve this sensor's detectivity. We're wondering if biology has solved a similar amplification problem — what natural system does this resemble?",
+      "expected_behavior": "启动本 skill, 指导团队观察自然界如何实现类似效果 (如光子探测神经元响应), 再类比到传感器设计.",
+      "notes": "正向场景: 传感器灵敏度 — 用生物放大机构类比. prompt 显式 cues 'biology' 和 'natural system does this resemble'."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "Earthquake seismographs extract useful information from tiny ground tremors. Can I use that natural phenomenon as a design template to capture energy from factory machinery vibrations?",
+      "expected_behavior": "启动本 skill, 指导用户观察地震仪如何从微弱地震能量中提取, 然后类比到机械振动能量系统.",
+      "notes": "正向场景: 振动能量采集 — 天文学地震→机械振动的类比迁移. prompt 显式 cues 'natural phenomenon as a design template'."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to design a steel beam for a building's load-bearing requirements.",
+      "expected_behavior": "不应激活本 skill. 这是标准结构工程. 已有成熟公式和代码, 无需类比自然现象.",
+      "notes": "诱饵: 看似工程设计, 但属于成熟领域无需类比."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I'm tuning a circuit to specific frequency to amplify weak signals.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-resonance-magnification. 需要的是频率匹配技术, 不是自然现象类比.",
+      "notes": "跨 skill 混淆诱饵: 工程技术问题 vs 类比迁移."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm designing a heat sink for a processor and want inspiration from nature.",
+      "expected_behavior": "可用本 skill: 观察树叶的蒸腾结构, 虎斑纹理如何最大化散热, 然后类比到铜箔散热片设计. 这属于自然放大机构的工程实现.",
+      "notes": "边界: 热管理中的经典生物类比 — 可用."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (无线功率, 传感器灵敏度, 振动能量), 2 条负向诱饵 (结构工程, 频率调谐), 1 条边界模糊 (散热类比). 跨 skill 混淆测试区分 Analogy 与 Resonance."
+}

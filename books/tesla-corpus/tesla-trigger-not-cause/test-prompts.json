@@ -1,0 +1,38 @@
+{
+  "skill": "tesla-trigger-not-cause",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "In my product, a tiny UI tweak causes a massive user behavior shift. How do I find what's really driving this?",
+      "expected_behavior": "启动本 skill, 指导用户识别系统中的预存能量(如用户习惯、情绪储备)和真正的触发点(微小的设计变化).",
+      "notes": "正向场景: 用户观察到小输入-大输出, 符合触发原理."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I doubled my ad spend and got double the traffic. What's the cause?",
+      "expected_behavior": "不应激活. 线性系统不适用触发原理 — 直接因果关系即可解释.",
+      "notes": "诱饵: 线性因果 vs 触发释放."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I built a resonant circuit and it amplifies signals at 1MHz.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-resonance-magnification. 这是共振频率放大, 不是触发释放预存能量.",
+      "notes": "跨 skill 混淆诱饵: 共振放大 vs 触发释放."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "A single review causes my app store rating to crash. Is this a trigger?",
+      "expected_behavior": "判定为触发原理边界: 评分系统中存储的用户信任/声誉是预存能量, 单条评论是触发点. 可轻度调用但不作为核心方法.",
+      "notes": "边界: 声誉系统作为预存能量."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 1 条正向触发, 2 条负向诱饵 (线性因果, 共振混淆), 1 条边界模糊 (声誉系统). 跨 skill 混淆测试区分触发原理 vs 共振放大."
+}

@@ -1,0 +1,54 @@
+{
+  "skill": "tesla-resonance-magnification",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I need to detect incredibly weak radio signals from deep space but my equipment is too noisy.",
+      "expected_behavior": "启动本 skill, 指导用户调谐电路到目标频率的精确谐振, 使微弱信号随时间相干积累, 降低噪声比.",
+      "notes": "正向场景: 弱信号检测 — 谐振放大的典型天文学/无线电应用."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "option": "should_trigger",
+      "prompt": "My sensor outputs a tiny voltage change when the target chemical is present, but it's lost in the noise. How do I amplify it?",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 找到系统的共振频率, (2) 构建窄带通滤波器, (3) 使用锁相放大器相干积累信号.",
+      "notes": "正向场景: 化学传感器信号放大 — 传感器领域的典型谐振应用."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I want to transmit power wirelessly across a room with minimal loss.",
+      "expected_behavior": "启动本 skill, 指导用户设计精确谐振的发射/接收线圈对, 在特定频率下实现非辐射近场耦合.",
+      "notes": "正向场景: 无线功率传输 — Tesla 本人实践的 Wardenclyffe 目标."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to amplify an audio signal from my microphone to drive a speaker.",
+      "expected_behavior": "不应激活本 skill. 这是线性音频放大, 使用运算放大器即可 — 无需谐振频率匹配.",
+      "notes": "诱饵: 线性放大 vs 谐振选择性放大."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "command": "should_not_trigger",
+      "prompt": "I'm trying to understand quantum entanglement in my physics research.",
+      "expected_behavior": "不应激活本 skill, 这是量子力学理论问题. 涉及非经典关联, 不适用于经典电磁谐振模型.",
+      "notes": "跨 skill 混淆诱饵: 看似需要'理解', 但属于不同物理领域."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I need to filter out 60Hz hum from my biomedical signal recording.",
+      "expected_behavior": "部分适用: 可以使用陷波滤波器 (带阻滤波) 在 60Hz 处, 但严格讲这是去除而非放大. 更贴切地使用带通/带阻而非纯谐振放大.",
+      "notes": "边界: 降噪 vs 放大 — 相关但不完全一致. 可结合其他方法."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (射电天文学, 传感器, 无线功率), 2 条负向诱饵 (音频放大, 量子物理), 1 条边界模糊 (60Hz陷波). 跨 skill 混淆测试区分 Resonance 与 Trigger."
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-observe-inner-outer",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I notice that whenever I see a certain person in the hallway, I immediately feel anxious. I need to understand why.",
+      "expected_behavior": "启动本 skill, 指导用户: 暂停, 记录感觉出现的具体时间/情境, 追溯最近的外部刺激 (该人出现的环境光线、声音、过去的交往). 这是 Tesla 观察训练的核心练习.",
+      "notes": "正向场景: 情绪反应源未知 — 精准触发观察链条追踪."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I keep having sudden insights about my project when I'm in the shower. What's triggering this?",
+      "expected_behavior": "启动本 skill, 指导用户记录冲浪时的环境刺激 (水声、放松状态、常规念头) 并将其系统化为可预测的灵感触发模式.",
+      "notes": "正向场景: 成功模式观察化 — Tesla 追踪 '思想是外部刺激的反应'."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I notice I always get excited and start working when someone mentions a deadline, but drained when I see my to-do list.",
+      "expected_behavior": "启动本 skill, 指导用户建立完整的 stimulus(截止日/待办表) → emotion(激动/耗尽) → action(激励/逃避) 的因果链.",
+      "notes": "正向场景: 行为模式可见化 — Tesla 自我自动机理论的直接应用."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I have a stomach ache and I'm wondering what I ate for lunch.",
+      "expected_behavior": "不应激活本 skill. 这是典型胃肠问题, 需要医学急诊或饮食记录, 而非观察训练.",
+      "notes": "诱饵: 身体疼痛不等于观察链条 — 需专业处理."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to set up a notification system that tracks user engagement on my website.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是系统构建问题, 需要设计事件触发器, 而非追踪自我反应链.",
+      "notes": "跨 skill 混淆诱饵: 用户行为跟踪 vs 自我概念追踪. 后者是观察训练, 前者是系统设计."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm in a public place and suddenly think 'this person is looking at me' but I can't verify if it's true.",
+      "expected_behavior": "轻度调用: 注意此刻的主观感觉, 记录时间、地点、身体反应. 若有危险感, 优先安全 — 但若只是社交焦虑, 可用观察训练区分幻觉与现实.",
+      "notes": "边界: 安全优先于观察. 需要权衡判断，勿专注于观察练习。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (焦虑触发, 洗澡灵感, 行为模式), 2 条负向诱饵 (身体不适, 通知系统), 1 条边界模糊 (公共场合判断). 跨 skill 混淆测试区分 Observe Inner-Outer 与 Mental Prototype."
+}

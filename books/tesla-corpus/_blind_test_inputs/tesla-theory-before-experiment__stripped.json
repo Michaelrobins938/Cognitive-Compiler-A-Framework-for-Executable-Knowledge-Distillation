@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-theory-before-experiment",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I'm eager to start building this new sensor circuit, but I haven't fully worked out the theory yet. What should I do?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I have an idea for a new algorithm but I haven't written down the exact steps or failure conditions yet."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "Every time I start building prototypes early, I end up wasting time fixing basic flaws that I should have caught earlier."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I'm researching materials for a high-temperature application and need to compare thermal conductivities."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to learn how to implement binary search in Python for my coding interview prep."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm building a simple web form to collect user feedback for my small blog. It has two fields and a submit button."
+    }
+  ]
+}

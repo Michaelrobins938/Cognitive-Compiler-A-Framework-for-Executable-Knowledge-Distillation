@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-chrono-priority",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "Someone claims they invented this algorithm before me, but I published my paper two years earlier."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "A competitor says they had this feature in their product roadmap first, but my patent was filed earlier."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "There's a debate in our field about who discovered this phenomenon first."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "Which of these two designs is better — A or B?"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to establish intellectual ownership of my invention without filing a patent."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "Two teams independently developed the same algorithm at the same time. Who owns it?"
+    }
+  ]
+}

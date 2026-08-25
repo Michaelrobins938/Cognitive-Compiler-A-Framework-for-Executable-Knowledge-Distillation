@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-resonance-magnification",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I need to detect incredibly weak radio signals from deep space but my equipment is too noisy."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "My sensor outputs a tiny voltage change when the target chemical is present, but it's lost in the noise. How do I amplify it?"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I want to transmit power wirelessly across a room with minimal loss."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to amplify an audio signal from my microphone to drive a speaker."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I'm trying to understand quantum entanglement in my physics research."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I need to filter out 60Hz hum from my biomedical signal recording."
+    }
+  ]
+}

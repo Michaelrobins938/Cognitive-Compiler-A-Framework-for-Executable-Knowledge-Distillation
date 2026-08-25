@@ -1,0 +1,25 @@
+{
+  "skill": "tesla-never-build-crude",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I'm under pressure to show a working prototype by Friday. I'll just build something quick."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I keep iterating on my hardware prototype but it's getting messier and I'm losing sight of the main function."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I'm trying to learn how a new microcontroller works by building small test circuits."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I have a complete mental design and now I want to build it. How do I start?"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm building a simple LED blinker circuit with an Arduino for a class demo. Budget $10."
+    }
+  ]
+}

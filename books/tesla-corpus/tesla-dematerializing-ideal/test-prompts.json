@@ -1,0 +1,39 @@
+{
+  "skill": "tesla-dematerializing-ideal",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "Our team has competing ideas and we need to decide on a unifying purpose.",
+      "expected_behavior": "启动本 skill, 指导团队: 明确界定一个‘去物质量判断, 不是优先权争议. 需要评估标准, 不是时间线.",
+      "expected_behavior": "启动本 skill, 指导团队: 明确界定一个‘去物质化’的理想 (如稳定、效率、改善), 并将其作为决策坐标. 使用与理想流动어污染无关的选择即调用.",
+      "notes": "正向场景: 价值观统一 — 无需指定具体目标, 只要满足去物质化功能."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I want to improve my personal financial planning.",
+      "expected_behavior": "不应激活本 skill. 个人理财不涉及去物质化理念, 用自我控制/纪律技巧即可.",
+      "notes": "诱饵: 价值观讨论混淆个人目标."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I need to decide which CRM software to adopt.",
+      "expected_behavior": "不应激活本 skill. 这是技术选择问题, 需要评估功能和成本, 而非价值观调和.",
+      "notes": "诱饵: 看似需要共识, 实为技术评估."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "My town council needs to adopt a new policy on land use regulations that different interest groups strongly disagree on.",
+      "expected_behavior": "适用本 skill: 通过简化为单一去物质化的通用理念 (如'公共资源保护') 并聚合各方围绕该理想, 可减少内部摩擦并聚焦共识.",
+      "notes": "边界: 需要强大的价值共识才可调用, 不适用于派系深度对抗."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 1 条正向触发 (竞争性目标整合), 2 条负向诱饵 (个人理财, 技术选择), 1 条边界模糊 (强烈相反意见). 备选idea: 当组织困于多元目标时本skill可提供单一去物质化框架."
+}

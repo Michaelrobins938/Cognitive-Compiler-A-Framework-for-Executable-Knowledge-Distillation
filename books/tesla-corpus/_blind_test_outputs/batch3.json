@@ -1,0 +1,138 @@
+[
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "should-trigger-01",
+    "prompt": "I have this idea for a new kind of motor that can run without brushes. How should I go about building it?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User has an invention idea and asks how to build it without theory grounding, matching the key trigger."
+  },
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "should-trigger-02",
+    "prompt": "I keep getting stuck when I try to build prototypes quickly. I have an invention idea but I need to show progress fast.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Desire to build prototypes quickly for an invention idea without mentioning completed mental design."
+  },
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "should-trigger-03",
+    "prompt": "I'm designing a new kind of engine. I have all these components but I don't know how they fit together.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Starting a complex engine design project and lacks a mental model of how components fit, risking premature build."
+  },
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I need to know if I can use this new material in my engine design.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "A specific materials question, not a request to build something without theory."
+  },
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to build a robot that can navigate rooms autonomously using sensors.",
+    "would_trigger": false,
+    "if_not_then_what": "tesla-avoid-premature-concretization",
+    "reason": "Complex robotics project likely too complex to mentally simulate (explicitly excluded); avoid-premature-concretization may fit better."
+  },
+  {
+    "skill_under_test": "tesla-mental-prototype",
+    "test_id": "edge-01",
+    "prompt": "I need to design a simple water valve for my garden irrigation system. It's a one-off project with a $50 budget.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Simple one-off task with trivial prototyping cost, explicitly excluded by the description."
+  },
+  {
+    "skill_under_test": "tesla-never-build-crude",
+    "test_id": "should-trigger-01",
+    "prompt": "I'm under pressure to show a working prototype by Friday. I'll just build something quick.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Tempted to build quick-and-dirty prototype under time pressure, matching the trigger phrase."
+  },
+  {
+    "skill_under_test": "tesla-never-build-crude",
+    "test_id": "should-trigger-02",
+    "prompt": "I keep iterating on my hardware prototype but it's getting messier and I'm losing sight of the main function.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Iterating crude prototype without completed mental design, losing sight of function - core trigger."
+  },
+  {
+    "skill_under_test": "tesla-never-build-crude",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I'm trying to learn how a new microcontroller works by building small test circuits.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Exploratory tinkering where learning from failure is the goal, explicitly excluded."
+  },
+  {
+    "skill_under_test": "tesla-never-build-crude",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I have a complete mental design and now I want to build it. How do I start?",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Mental design is already complete; this skill targets building BEFORE completing mental design."
+  },
+  {
+    "skill_under_test": "tesla-never-build-crude",
+    "test_id": "edge-01",
+    "prompt": "I'm building a simple LED blinker circuit with an Arduino for a class demo. Budget $10.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Simple low-stakes tinkering/demo project where learning from failure is the goal, excluded case."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "should-trigger-01",
+    "prompt": "I keep making the same mistake in my projects but I don't know why it keeps happening.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "User is missing signals about why mistakes recur, suggesting decisions made on incomplete information."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "should-trigger-02",
+    "prompt": "I had a strong feeling about this decision but I can't explain where it came from.",
+    "would_trigger": true,
+    "if_not_then_what": "tesla-instinct-check",
+    "reason": "Borderline - more about trusting trained intuition vs authority (instinct-check); observation skill fits if framed as not paying attention to source of feeling."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "should-trigger-03",
+    "prompt": "I noticed I wasn't paying attention when the critical error occurred in the system log.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Explicitly 'not paying attention' to important signals, direct trigger phrase."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I need to know the boiling point of water at sea level.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Pure factual lookup question, no decision-making on incomplete information."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to build a recommendation system that predicts user preferences based on past behavior.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Standard ML project request, no indication of ignored signals or incomplete information."
+  },
+  {
+    "skill_under_test": "tesla-observation-anti-ignorance",
+    "test_id": "edge-01",
+    "prompt": "I'm driving in heavy traffic and suddenly feel anxious but I don't know why.",
+    "would_trigger": false,
+    "if_not_then_what": "tesla-observe-inner-outer",
+    "reason": "About tracing feelings/stimuli patterns rather than making decisions on incomplete information; observe-inner-outer fits better."
+  }
+]

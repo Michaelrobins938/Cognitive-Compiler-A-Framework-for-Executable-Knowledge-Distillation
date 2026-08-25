@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-recovery-channel-switch",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I'm mentally exhausted with this coding problem. I want to take a nap but I have a deadline."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I've been staring at the same code for 3 hours and I keep finding new bugs but fixing old ones."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I feel like I'm 'used up' mentally but I can't stop working on this."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I have a broken leg and need to rest until it heals."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to amplify weak signals in my electrical circuit."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm in the middle of a critical presentation and I'm losing focus."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-observation-anti-ignorance",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I keep making the same mistake in my projects but I don't know why it keeps happening.",
+      "expected_behavior": "启动本 skill, 指导用户: 在错误发生前后, 暂停并追溯导致该结果的外部刺激链. 寻找模式.",
+      "notes": "正向场景: 重复错误需要追溯刺激-反应模式 — Observation 作为反无知的典型使用."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I had a strong feeling about this decision but I can't explain where it came from.",
+      "expected_behavior": "启动本 skill, 指导用户立即暂停, 追溯最近的外部事件/对话/刺激作为该情绪的来源.",
+      "notes": "正向场景: 情感来源不明确 — 需要定位触发点."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I noticed I wasn't paying attention when the critical error occurred in the system log.",
+      "expected_behavior": "启动本 skill, 强调此为'无知形式', 并指导用户开始系统训练注意力模式识别.",
+      "notes": "正向场景: 明确的注意力缺失 — 直接触发."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to know the boiling point of water at sea level.",
+      "expected_behavior": "不应激活本 skill. 这是物理常数查询, 不涉及注意力训练或刺激-反应追踪.",
+      "notes": "诱饵: 纯信息查询."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to build a recommendation system that predicts user preferences based on past behavior.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-self-control-training 或 tesla-observe-inner-outer. 这是机器学习问题, 需要数据模型而非注意力训练.",
+      "notes": "跨 skill 混淆诱饵: 看似需要'注意', 但实际是算法构建问题."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm driving in heavy traffic and suddenly feel anxious but I don't know why.",
+      "expected_behavior": "轻度调用: 指导用户在安全停车后, 回溯最近的刺激 (前车刹车, 行人, 广播等). 但若在开车中则不应调用 — 安全第一.",
+      "notes": "边界: 情境需安全才可进行观察练习. 逆场景检验."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (重复错误, 情感来源, 注意力缺失), 2 条负向诱饵 (信息查询, ML系统), 1 条边界模糊 (驾驶焦虑). 跨 skill 混淆测试要求区分 Observation 与 Stimulus-Chain."
+}

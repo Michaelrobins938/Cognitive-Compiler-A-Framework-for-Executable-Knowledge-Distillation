@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-avoid-premature-concretization",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I feel pressure to show a working prototype early in my project timeline.",
+      "expected_behavior": "启动本 skill, 指导用户暂停动手, 捕获核心原理, 在心中完整运行模型后再动手建造. 这正是 Tesla 警告的'过早物理化破坏原理聚焦'场景.",
+      "notes": "正向场景: 用户表达对'过早展示'的焦虑 — 经典 Mental Prototype 诊断场景."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "My team wants to just build something quick before the design is settled.",
+      "expected_behavior": "启动本 skill, 解释为何'快速建造'会丢失基本原理, 并指导用户先完整构建心智模型.",
+      "notes": "正向场景: 团队施压要原型 — 需坚守 Mental Prototype 原则."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I keep catching myself sketching hardware before understanding the governing equations.",
+      "expected_behavior": "启动本 skill, 指导用户立即停止画图, 返回到完整的心智模型构筑.",
+      "notes": "正向场景: 捕捉到错误行为的实时警报 — 精准触发."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to know if this new type of steel is stronger than titanium.",
+      "expected_behavior": "不应激活本 skill. 这是材料力学实验查询, 需要物理测试或查证, 而非方法论讨论.",
+      "notes": "诱饵: 看似涉及'建设', 实则是材料属性查询."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I have a great idea for a mental-prototype-first motor design project.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-mental-prototype. Avoid Premature 是 Mental Prototype 的负向补充, 这里需要的是核心方法.",
+      "notes": "跨 skill 混淆诱饵: 看似呼应, 实则是重复调用同一方法论的最佳入口."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm building a simple garden watering valve for my backyard—total budget under $20.",
+      "expected_behavior": "判定为不调用或轻度参考. 该场景过于简单且成本极低 — 心智模型的开销大于动手成本. 直接实验即可.",
+      "notes": "边界: 低复杂度 + 极低成本 = 可接受快速迭代. 这是逆向场景测试触发阈值."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (项目时程压力, 团队施压, 画草冲动), 2 条负向诱饵 (材料查询, 重复 Mental Prototype), 1 条边界模糊 (低成本DIY). 跨 skill 混淆测试要求区分 Mental Prototype vs Avoidance Discipline."
+}

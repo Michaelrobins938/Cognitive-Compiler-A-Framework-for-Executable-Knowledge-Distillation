@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-self-control-training",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I keep starting fitness routines but never stick with them past a few weeks."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I know I should stop checking social media so much but I can't help it. My willpower is zero."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I want to build discipline for my side project but I keep making excuses."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I'm experiencing intense cravings and withdrawal symptoms from quitting caffeine."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to optimize my workflow system for better productivity tracking."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I have ADHD and struggle with consistent focus on daily routines."
+    }
+  ]
+}

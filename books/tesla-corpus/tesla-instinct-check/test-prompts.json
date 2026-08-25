@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-instinct-check",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "My gut says this design approach is right, but my senior engineer says it's impossible. What should I do?",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 识别冲突, (2) 评估自己是否具备可靠的领域经验, (3) 设计一个最小可行的实验来验证直觉.",
+      "notes": "正向场景: 专家意见与直觉冲突 — 正是 Tesla 描述的'信任微妙的纤维'情况."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I can't explain why but I know this architecture won't work, even though all the benchmarks pass.",
+      "expected_behavior": "启动本 skill, 指导用户信任训练有感的直觉, 但同时要求设计实验来检验该信念.",
+      "notes": "正向场景: 直觉伴随着'无法解释'但确有把握的感觉."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "Everyone says go with the standard approach, but something in me feels wrong. Should I trust that feeling?",
+      "expected_behavior": "启动本 skill, 引导用户区分'已训练的直觉'与'简单的抵抗'. 然后指导通过最小实验检验.",
+      "notes": "正向场景: 寻求信任方法论的指导."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to decide whether to invest in stocks based on market trends.",
+      "expected_behavior": "不应激活本 skill. 这是金融投资决策, Tesla 的工程领域直觉训练不适用. 应使用更通用的决策框架.",
+      "notes": "诱饵: 直觉决策在不同领域效果不同 — Tesla 的方法仅适用于曾有专业训练的领域."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to improve my mental model of resonance-magnification in electrical systems.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是心智模型构建问题, 不是直觉-权威冲突.",
+      "notes": "跨 skill 混淆诱饵: 用户的直觉训练问题与 'trust your instinct' 混淆. 实际是心智模型构建."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm a new graduate with 6 months experience, and I disagree with my boss on a security design. My gut says she's wrong.",
+      "expected_behavior": "不应激活本 skill. 用户缺乏足够的领域经验 (6 个月不足) 使其直觉可靠. 应建议征求更多意见或接受专家判断.",
+      "notes": "边界: 缺乏经验训练 → 不适于凭直觉. 逆场景测试."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (expert disagreement, unexplainable feeling, standard approach conflict), 2 条负向诱饵 (finance, unrelated skill), 1 条边界模糊 (insufficient experience). 跨 skill 混淆测试区分 Instinct-Check vs Mental Prototype."
+}

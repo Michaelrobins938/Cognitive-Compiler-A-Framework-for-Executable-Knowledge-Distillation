@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-chrono-priority",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "Someone claims they invented this algorithm before me, but I published my paper two years earlier.",
+      "expected_behavior": "启动本 skill, 指导用户: 收集所有发表日期, 构建时间线, 让公共记录裁决而非争论.",
+      "notes": "正向场景: 优先权争议 — Tesla 用时间线战胜赫兹波理论争论."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "A competitor says they had this feature in their product roadmap first, but my patent was filed earlier.",
+      "expected_behavior": "启动本 skill, 指导用户展示专利申请日期 vs 竞争对手的内部文档时间戳, 以时间线为准.",
+      "notes": "正向场景: 专利优先权 — Tesla 的时间线法在法律上最直接."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "There's a debate in our field about who discovered this phenomenon first.",
+      "expected_behavior": "启动本 skill, 指导用户查找最早的发表/演示/专利记录, 将双方主张放在同一时间轴上.",
+      "notes": "正向场景: 科学发现优先权争议 — 时间线是最客观裁判."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "Which of these two designs is better — A or B?",
+      "expected_behavior": "不应激活本 skill. 这是质量判断, 不是优先权争议. 需要评估标准, 不是时间线.",
+      "notes": "诱饵: 看似比较, 实为质量评估."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to establish intellectual ownership of my invention without filing a patent.",
+      "expected_behavior": "不应激活本 skill, 这是保护策略问题. 可结合 tesla-mental-prototype 文档化时间线, 但本 skill 仅用于争议裁决.",
+      "notes": "跨 skill 混淆诱饵: 所有权建立 vs 争议解决."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "Two teams independently developed the same algorithm at the same time. Who owns it?",
+      "expected_behavior": "边界: Tesla 的时间线法假设线性优先. 同时独立发明需法律/伦理协商, 而非纯时间线裁决. 建议共享权或合作.",
+      "notes": "边界: 同时独立发明无法用单一时间线解决. 逆场景测试."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (论文优先权, 专利优先权, 科学发现优先权), 2 条负向诱饵 (质量判断, 所有权策略), 1 条边界模糊 (同时独立发明). 跨 skill 混淆测试区分 Chrono-Priority 与其他."
+}

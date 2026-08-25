@@ -1,0 +1,21 @@
+{
+  "skill": "tesla-dematerializing-ideal",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "Our team has competing ideas and we need to decide on a unifying purpose."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I want to improve my personal financial planning."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I need to decide which CRM software to adopt."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "My town council needs to adopt a new policy on land use regulations that different interest groups strongly disagree on."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "should-trigger-01",
+    "prompt": "I need to design a new kind of wireless power transmission. Looking at how lightning can trigger energy release across the whole atmosphere, how would I use natural phenomena as a design template?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Explicitly asks to use natural phenomena (lightning) as a design template for an engineering problem."
+  },
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "should-trigger-02",
+    "prompt": "My team is stuck on how to improve this sensor's detectivity. We're wondering if biology has solved a similar amplification problem — what natural system does this resemble?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Poses what-natural-system-does-this-resemble for an unfamiliar engineering problem."
+  },
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "should-trigger-03",
+    "prompt": "Earthquake seismographs extract useful information from tiny ground tremors. Can I use that natural phenomenon as a design template to capture energy from factory machinery vibrations?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Explicitly asks to use a natural phenomenon as a design template for an engineered solution."
+  },
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I need to design a steel beam for a building's load-bearing requirements.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Steel beam design has well-established engineering practices; no request for natural analogy."
+  },
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I'm tuning a circuit to specific frequency to amplify weak signals.",
+    "would_trigger": false,
+    "if_not_then_what": "tesla-resonance-magnification",
+    "reason": "Matches resonance-magnification triggers (amplify weak signal, frequency tuning); no natural-phenomenon-as-template framing."
+  },
+  {
+    "skill_under_test": "tesla-analogy-natural-to-engineered",
+    "test_id": "edge-01",
+    "prompt": "I'm designing a heat sink for a processor and want inspiration from nature.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Asks for nature-inspired design template; borderline since heat sinks have established practices, but explicit inspiration-from-nature request fits the trigger."
+  }
+]

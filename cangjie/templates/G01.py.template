@@ -1,0 +1,65 @@
+# GENERATORS/G01.py Template
+
+```python
+"""
+Generator G01: <title>
+Source: <source_title>
+Class: <deterministic|probabilistic|adaptive>
+Epistemic: <status>
+"""
+
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass
+class State:
+    """State type for this generator."""
+    # Define state variables here
+    pass
+
+
+@dataclass
+class Params:
+    """Parameters for this generator."""
+    # Define parameters here
+    pass
+
+
+def pre_condition(state: State) -> bool:
+    """Pre-condition: when this generator can fire."""
+    # Implement pre-condition check
+    return True
+
+
+def post_condition(state: State) -> bool:
+    """Post-condition: what this generator guarantees."""
+    # Implement post-condition check
+    return True
+
+
+def G01(state: State, params: Params = Params()) -> State:
+    """
+    Generator G01: <title>
+    
+    <1-2 sentence description>
+    
+    Args:
+        state: Current state
+        params: Generator parameters
+    
+    Returns:
+        New state after generator fires
+    
+    Raises:
+        ValueError: If pre-condition not met
+    """
+    if not pre_condition(state):
+        raise ValueError("Pre-condition not met for G01")
+    
+    # TODO: Implement generator algorithm
+    new_state = state
+    
+    assert post_condition(new_state), "Post-condition violated"
+    return new_state
+```

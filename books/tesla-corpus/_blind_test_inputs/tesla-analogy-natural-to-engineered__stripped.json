@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-analogy-natural-to-engineered",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I need to design a new kind of wireless power transmission. Looking at how lightning can trigger energy release across the whole atmosphere, how would I use natural phenomena as a design template?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "My team is stuck on how to improve this sensor's detectivity. We're wondering if biology has solved a similar amplification problem — what natural system does this resemble?"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "Earthquake seismographs extract useful information from tiny ground tremors. Can I use that natural phenomenon as a design template to capture energy from factory machinery vibrations?"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to design a steel beam for a building's load-bearing requirements."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I'm tuning a circuit to specific frequency to amplify weak signals."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm designing a heat sink for a processor and want inspiration from nature."
+    }
+  ]
+}

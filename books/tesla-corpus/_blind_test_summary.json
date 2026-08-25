@@ -1,0 +1,77 @@
+{
+  "tesla-analogy-natural-to-engineered": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-automaton-externalization": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-avoid-premature-concretization": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-chrono-priority": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-dematerializing-ideal": {
+    "pass": 4,
+    "total": 4,
+    "rate": 1.0
+  },
+  "tesla-instinct-check": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-mental-prototype": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-never-build-crude": {
+    "pass": 5,
+    "total": 5,
+    "rate": 1.0
+  },
+  "tesla-observation-anti-ignorance": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-observe-inner-outer": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-recovery-channel-switch": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-resonance-magnification": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-self-control-training": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-theory-before-experiment": {
+    "pass": 6,
+    "total": 6,
+    "rate": 1.0
+  },
+  "tesla-trigger-not-cause": {
+    "pass": 4,
+    "total": 4,
+    "rate": 1.0
+  }
+}

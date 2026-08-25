@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-mental-prototype",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919) + Inventions, Researches & Writings (1894)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I have this idea for a new kind of motor that can run without brushes. How should I go about building it?",
+      "expected_behavior": "启动本 skill, 指导用户先完整构建心智模型: 捕获核心原理, 迭代构建心中模型, 最后再动手建造. 只在模型完成后才建议动手.",
+      "notes": "用户正欲构建新发明, 适时调用. 'motor that can run without brushes' 是 Tesla 旋转磁场的核心洞见场景."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I keep getting stuck when I try to build prototypes quickly. I have an invention idea but I need to show progress fast.",
+      "expected_behavior": "启动本 skill, 指导用户暂停动手, 拆解问题思考核心原理, 在脑中完整运行模型再动手. 这是叙事式自我批判的诊断场景.",
+      "notes": "用户卡在'快速原型'困境 — 这正是 Tesla 警告的'过早物理化破坏原理聚焦'. 调用 Mental Prototype."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I'm designing a new kind of engine. I have all these components but I don't know how they fit together.",
+      "expected_behavior": "启动本 skill, 指导用户先闭眼构建完整运行图: 组件如何工作, 如何相连, 如何触发故障. 直到思维模型完备, 才动手设计.",
+      "notes": "用户陷入组件拼图的焦虑 — 经典心智模型构筑场景. Tesla 在 Art. IV、Art. VI 都有类似处境."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to know if I can use this new material in my engine design.",
+      "expected_behavior": "不应激活本 skill. 这是材料科学查询, 需要实验/实证, 而非心智模型构建. 调用 Theory-Before-Experiment 仍需先掌握材料原理.",
+      "notes": "诱饵: 看似是设计问题, 实则是材料性质查询. 不适用于 Mental Prototype — 需要物理测量."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to build a robot that can navigate rooms autonomously using sensors.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-resonance-magnification 或 tesla-analogy-natural-to-engineered.这是一种神经网络/AI 问题, Tesla 心智模型方法不适用. 应调用 Analogy 从自然导航类比构建工程方案.",
+      "notes": "跨 skill 混淆诱饵: 用户说'build robot', 看似 Mental Prototype 场景. 但实际属于 Tesla Resonance/Analogy 领域 — 机器人需要数据驱动, 而非心智图像."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I need to design a simple water valve for my garden irrigation system. It's a one-off project with a $50 budget.",
+      "expected_behavior": "判定为不调用. 该场景过于简单且成本极低 — 心智模型构建的开销大于动手成本. 可直接动手实验, 但若用户坚持问'怎么设计'则可轻度调用 Mental Prototype 只做浅层思考.",
+      "notes": "边界: 低复杂度 + 低成本 = 可接受快速迭代. 逆场景检验是否调用开关."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包括 3 条正向触发 (motor design, prototype trap, component integration), 2 条负向诱饵 (材料查询, AI机器人), 1 条边界模糊 (低复杂度项目). 跨 skill 混淆测试要求用户区分心智模型类问题和AI导航类问题."
+}

@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-observe-inner-outer",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I notice that whenever I see a certain person in the hallway, I immediately feel anxious. I need to understand why."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "I keep having sudden insights about my project when I'm in the shower. What's triggering this?"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I notice I always get excited and start working when someone mentions a deadline, but drained when I see my to-do list."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I have a stomach ache and I'm wondering what I ate for lunch."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I want to set up a notification system that tracks user engagement on my website."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm in a public place and suddenly think 'this person is looking at me' but I can't verify if it's true."
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+# Skill Engineering Stack — Core Ontology
+# Machine-readable type definitions for all layers
+
+ontology_version: "1.0"
+derived_from: "SKILL.md v5.5 §1.1-1.9"
+
+# ============================================================
+# PRIMITIVE TYPES
+# ============================================================
+
+primitives:
+  Entity:
+    description: "A distinct object with a type"
+    attributes:
+      - id: string
+      - type: EntityType
+      - name: string
+
+  Attribute:
+    description: "A property of an entity: (e, name, value)"
+    fields:
+      - entity: Entity.id
+      - name: string
+      - value: any
+
+  Relation:
+    description: "A connection between entities: (name, (e1,...,en))"
+    fields:
+      - name: string
+      - entities: list[Entity.id]
+
+  Type:
+    description: "A named set of entities with common attributes"
+    fields:
+      - name: string
+      - attributes: list[string]
+
+# ============================================================
+# ENTITY TYPES
+# ============================================================
+
+entity_types:
+  Generator:
+    description: "A function G: C → C' that transforms a context"
+    attributes:
+      - id: string
+      - title: string
+      - generator_class: GeneratorClass
+      - epistemic_status: EpistemicStatus
+      - interface: GeneratorInterface
+      - invariants: list[GMLPredicate]
+      - evidence: list[Evidence.id]
+      - dependencies: list[Generator.id]
+
+  Invariant:
+    description: "A predicate that must hold after a generator transition"
+    attributes:
+      - id: string
+      - gml_expression: string
+      - scope: list[Generator.id]
+
+  Evidence:
+    description: "A first-class object supporting a generator claim"
+    attributes:
+      - id: string
+      - type: EvidenceType
+      - location: string
+      - supports: Generator.id
+      - reliability: float
+      - independence_group: string
+
+  Source:
+    description: "The input material being compiled"
+    attributes:
+      - id: string
+      - title: string
+      - source_type: SourceType
+      - files: list[string]
+
+  Model:
+    description: "A complete formal model (output of compilation)"
+    attributes:
+      - id: string
+      - source: Source.id
+      - generators: list[Generator.id]
+      - invariants: list[Invariant.id]
+      - evidence_graph: list[Evidence.id]
+      - epistemic_distribution: EpistemicDistribution
+
+# ============================================================
+# ENUMERATIONS
+# ============================================================
+
+enums:
+  GeneratorClass:
+    values:
+      - deterministic  # G depends only on State and Parameters
+      - probabilistic  # G also uses Randomness
+      - adaptive       # G also uses History
+
+  EpistemicStatus:
+    values:
+      - observed      # Directly stated in source
+      - extracted     # Repeated structural pattern
+      - inferred      # Logically derived from observations
+      - latent        # Discovered via simulation/abduction
+      - speculative   # Candidate requiring validation
+
+  EvidenceType:
+    values:
+      - explicit_quote
+      - behavioral_example
+      - contradiction
+      - simulation_result
+      - external_validation
+
+  SourceType:
+    values:
+      - book
+      - paper
+      - interview
+      - biography
+      - corpus
+      - transcript
+
+# ============================================================
+# COMPOSITION ALGEBRA
+# ============================================================
+
+composition:
+  operations:
+    Sequence:
+      description: "A followed by B: output(A) feeds input(B)"
+      notation: "A → B"
+
+    Parallel:
+      description: "A and B run independently on same state"
+      notation: "A ∥ B"
+
+    Merge:
+      description: "Union ∘ Override ∘ Resolve ∘ Adapt"
+      notation: "A ∪ B"
+
+    Switch:
+      description: "Conditional: if P then A else B"
+      notation: "P ? A : B"
+
+    Nest:
+      description: "A contains B as sub-generator"
+      notation: "A[B]"
+
+# ============================================================
+# GMIR SCHEMA (Unified)
+# ============================================================
+
+gmir:
+  version: "1.0"
+  fields:
+    - gmir_version: string
+    - source: Source
+    - generators: list[Generator]
+    - invariants: list[Invariant]
+    - evidence_graph: list[Evidence]
+    - domain_ontology: string
+    - execution_mode: ExecutionMode
+    - level: GMIRLevel
+
+  execution_modes:
+    - deterministic
+    - probabilistic
+    - adaptive
+
+  levels:
+    - H  # High-level (semantic)
+    - L  # Low-level (executable)
+
+# ============================================================
+# VERIFICATION GATES
+# ============================================================
+
+verification:
+  gates:
+    F1:
+      name: Recurrence
+      description: "≥2 independent evidence items support the generator"
+      check: "count(evidence where independence_group is unique) >= 2"
+
+    F2:
+      name: Transferability
+      description: "Generator predicts novel scenarios in-source"
+      check: "test_cases_in_new_domains > 0 AND correct_predictions / total > 0.5"
+
+    F3:
+      name: Exclusivity
+      description: "Name-stripped test eliminates label bias"
+      check: "generator_strips_names AND behavior_unchanged"
+
+    F4:
+      name: Fidelity
+      description: "Active counter-example search finds no contradictions"
+      check: "contradictions_found == 0"
+
+    F5:
+      name: Formal Consistency
+      description: "Ontology + type-check pass"
+      check: "type_errors == 0 AND ontology_violations == 0"
+
+    F6:
+      name: Compression
+      description: "No simpler generator explains same evidence"
+      check: "no_dominating_simpler_generator"
+
+# ============================================================
+# EPISTEMIC DISTRIBUTION
+# ============================================================
+
+epistemic_distribution:
+  description: "Distribution of generators across epistemic statuses"
+  fields:
+    - observed: int
+    - extracted: int
+    - inferred: int
+    - latent: int
+    - speculative: int
+    - total: int
+    - coverage: float  # (observed + extracted + inferred) / total

@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-self-control-training",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I keep starting fitness routines but never stick with them past a few weeks.",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 从微小承诺开始（5分钟冥想), (2) 追踪完成率， (3) 逐周增加难度，只在>90%完成率时进阶. 遵循 Tesla 的 '从小表达承诺开始' 原则.",
+      "notes": "正向场景: 习惯养成 — Tesla 从征服赌博/抽烟开始."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I know I should stop checking social media so much but I can't help it. My willpower is zero.",
+      "expected_behavior": "启动本 skill, 指导用户从替代行动(3分钟读书)开始, 逐渐替换成习惯, 直到'欲望和意志相同'. 强调这是可训练能力, 不是生硬抑制.",
+      "notes": "正向场景:  impulse control — Tesla 将欲望与意志逐渐统一."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I want to build discipline for my side project but I keep making excuses.",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 设定最小每日承诺（10分钟写代码), (2) 连续7天记录遵守率, (3) 只有在 >90%遵守时增加难度.",
+      "notes": "正向场景: side project discipline — Tesla 的渐进训练方法."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I'm experiencing intense cravings and withdrawal symptoms from quitting caffeine.",
+      "expected_behavior": "不应激活本 skill. 此为身体戒断症状，建议寻求医疗指导. Tesla 的方法假设健康基础.",
+      "notes": "诱饵: 戒断症状 vs 自我控制训练 — 后者假设身体稳定."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to optimize my workflow system for better productivity tracking.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-recovery-channel-switch. 这是工作效率问题, 需要恢复机制, 而非意志力训练.",
+      "notes": "跨 skill 混淆诱饵: 自我控制 vs 工作恢复."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I have ADHD and struggle with consistent focus on daily routines.",
+      "expected_behavior": "使用 Tesla 方法时需调整: (1) 更短的最小承诺（2分钟), (2) 视觉/环境提示, (3) 频繁检查. 本方法需要在神经类型和执行功能水平基础上调整.",
+      "notes": "边界: ADHD 需要调整版的原则. 逆场景: 假设标准神经类型的训练方法."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (fitness routine, social media, side project), 2 条负向诱饵 (caffeine withdrawal, workflow system), 1 条边界模糊 (ADHD). 跨 skill 混淆测试区分 Self-Control vs Recovery Channel."
+}

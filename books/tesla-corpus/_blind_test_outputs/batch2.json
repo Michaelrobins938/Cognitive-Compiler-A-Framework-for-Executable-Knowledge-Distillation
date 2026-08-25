@@ -1,0 +1,130 @@
+[
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "should-trigger-01",
+    "prompt": "Someone claims they invented this algorithm before me, but I published my paper two years earlier.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Direct invention-priority dispute with earlier publication claim — matches the skill's core triggers."
+  },
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "should-trigger-02",
+    "prompt": "A competitor says they had this feature in their product roadmap first, but my patent was filed earlier.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Competing priority claim over a product feature resolved via filing timeline."
+  },
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "should-trigger-03",
+    "prompt": "There's a debate in our field about who discovered this phenomenon first.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Field-wide debate over who discovered something first is the canonical priority-dispute signal."
+  },
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "should-not-trigger-01",
+    "prompt": "Which of these two designs is better — A or B?",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Pure subjective quality comparison; skill description explicitly excludes subjective quality judgments."
+  },
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to establish intellectual ownership of my invention without filing a patent.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Asking how to document ownership proactively; no priority dispute or timeline to verify."
+  },
+  {
+    "skill_under_test": "tesla-chrono-priority",
+    "test_id": "edge-01",
+    "prompt": "Two teams independently developed the same algorithm at the same time. Who owns it?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Simultaneous-invention ownership dispute is still a priority/ownership debate requiring timeline review."
+  },
+  {
+    "skill_under_test": "tesla-dematerializing-ideal",
+    "test_id": "should-trigger-01",
+    "prompt": "Our team has competing ideas and we need to decide on a unifying purpose.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Team competing priorities with explicit need for a unifying purpose is the textbook trigger."
+  },
+  {
+    "skill_under_test": "tesla-dematerializing-ideal",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I want to improve my personal financial planning.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Personal single-stakeholder goal-setting; skill description says do NOT call when no group alignment is needed."
+  },
+  {
+    "skill_under_test": "tesla-dematerializing-ideal",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I need to decide which CRM software to adopt.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Routine software-selection decision, not a conflict-of-priorities unification problem."
+  },
+  {
+    "skill_under_test": "tesla-dematerializing-ideal",
+    "test_id": "edge-01",
+    "prompt": "My town council needs to adopt a new policy on land use regulations that different interest groups strongly disagree on.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Multiple interest groups with opposing needs needing shared organizing policy fits 'different teams want different things'."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "should-trigger-01",
+    "prompt": "My gut says this design approach is right, but my senior engineer says it's impossible. What should I do?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Matches 'my gut says X but the expert disagrees' trigger verbatim."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "should-trigger-02",
+    "prompt": "I can't explain why but I know this architecture won't work, even though all the benchmarks pass.",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Direct 'I can't explain why but I know this won't work' phrasing against authority of benchmarks."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "should-trigger-03",
+    "prompt": "Everyone says go with the standard approach, but something in me feels wrong. Should I trust that feeling?",
+    "would_trigger": true,
+    "if_not_then_what": null,
+    "reason": "Gut instinct vs. 'everyone says' consensus is exactly the trained-intuition-vs-authority conflict the skill addresses."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "should-not-trigger-01",
+    "prompt": "I need to decide whether to invest in stocks based on market trends.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "No expert-disagreement or trained-intuition-vs-authority conflict; routine market decision."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "should-not-trigger-02",
+    "prompt": "I want to improve my mental model of resonance-magnification in electrical systems.",
+    "would_trigger": false,
+    "if_not_then_what": "tesla-resonance-magnification",
+    "reason": "Wants to learn resonance amplification; that is content for the resonance-magnification skill, not an intuition-vs-authority check."
+  },
+  {
+    "skill_under_test": "tesla-instinct-check",
+    "test_id": "edge-01",
+    "prompt": "I'm a new graduate with 6 months experience, and I disagree with my boss on a security design. My gut says she's wrong.",
+    "would_trigger": false,
+    "if_not_then_what": null,
+    "reason": "Skill says do NOT call when user lacks domain experience; 6 months is insufficient trained intuition for a security-design dispute."
+  }
+]

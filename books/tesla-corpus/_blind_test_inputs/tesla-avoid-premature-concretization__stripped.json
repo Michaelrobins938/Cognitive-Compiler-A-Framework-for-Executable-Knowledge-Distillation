@@ -1,0 +1,29 @@
+{
+  "skill": "tesla-avoid-premature-concretization",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "prompt": "I feel pressure to show a working prototype early in my project timeline."
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "My team wants to just build something quick before the design is settled."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "I keep catching myself sketching hardware before understanding the governing equations."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "I need to know if this new type of steel is stronger than titanium."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "I have a great idea for a mental-prototype-first motor design project."
+    },
+    {
+      "id": "edge-01",
+      "prompt": "I'm building a simple garden watering valve for my backyard—total budget under $20."
+    }
+  ]
+}

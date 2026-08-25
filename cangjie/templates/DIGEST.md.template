@@ -1,0 +1,68 @@
+# DIGEST.md Template
+
+```markdown
+# <Source Title> — Generative Model Digest
+
+## Summary
+
+<2-3 sentence summary of what the source produces>
+
+## Generator Count
+
+| Class | Count |
+|-------|-------|
+| Deterministic | <n> |
+| Probabilistic | <n> |
+| Adaptive | <n> |
+| **Total** | **<n>** |
+
+## Epistemic Distribution
+
+| Status | Count | % |
+|--------|-------|---|
+| Observed | <n> | <p>% |
+| Extracted | <n> | <p>% |
+| Inferred | <n> | <p>% |
+| Latent | <n> | <p>% |
+| Speculative | <n> | <p>% |
+
+## Key Generators
+
+### <Generator G01 Title>
+- **Class:** <class>
+- **Epistemic:** <status>
+- **Signature:** <inputs> → <outputs>
+- **Evidence:** <n> items
+- **Summary:** <1-2 sentence description>
+
+### <Generator G02 Title>
+...
+
+## Invariants
+
+| ID | Description | Scope |
+|----|-------------|-------|
+| I01 | <description> | <generators> |
+
+## Dependency Graph
+
+<ASCII or Mermaid diagram showing generator dependencies>
+
+## Verification Summary
+
+| Gate | Passed | Failed | Deferred |
+|------|--------|--------|----------|
+| F1 Recurrence | <n> | <n> | <n> |
+| F2 Transfer | <n> | <n> | <n> |
+| F3 Exclusivity | <n> | <n> | <n> |
+| F4 Fidelity | <n> | <n> | <n> |
+| F5 Consistency | <n> | <n> | <n> |
+| F6 Compression | <n> | <n> | <n> |
+
+## Source
+
+- **Title:** <title>
+- **Type:** book
+- **Files:** <list of source files>
+- **Compiler:** Cangjie Deconstructor v5.5
+```

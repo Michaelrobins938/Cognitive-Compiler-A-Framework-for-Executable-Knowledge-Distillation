@@ -1,0 +1,45 @@
+{
+  "skill": "tesla-never-build-crude",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I'm under pressure to show a working prototype by Friday. I'll just build something quick.",
+      "expected_behavior": "启动本 skill, 指导用户: 停止动手, 返回完整心智模型构筑. 过早建造会破坏对基本原理的专注. 即使不完美也要完成心智验证.",
+      "notes": "正向场景: 典型的 'prototype first, think later' 压力 — Tesla 明确警告."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I keep iterating on my hardware prototype but it's getting messier and I'm losing sight of the main function.",
+      "expected_behavior": "启动本 skill, 解释为何'在细节中迷失'是 Tesla 描述的 'force of concentration diminishes'. 指导用户暂停, 完成心智验证再动手.",
+      "notes": "正向场景: 正在陷入细节泥潭 — 经典过早物理化症状."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I'm trying to learn how a new microcontroller works by building small test circuits.",
+      "expected_behavior": "不应激活本 skill. 这是探索性学习, 目标是从失败中学习. Tesla 的方法不适用于探索阶段.",
+      "notes": "诱饵: 学习性原型 vs 验证性原型."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I have a complete mental design and now I want to build it. How do I start?",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-mental-prototype. 用户已经完成心智验证, 正在寻求构建指导.",
+      "notes": "跨 skill 混淆诱饵: 顺序问题 — 构建指导 vs 避免过早构建."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm building a simple LED blinker circuit with an Arduino for a class demo. Budget $10.",
+      "expected_behavior": "判定为不调用. 该场景极低复杂度 + 极低成本 — 心智模型开销大于动手成本. 直接实验即可.",
+      "notes": "边界: 低复杂度 DIY 可接受快速迭代. 逆场景测试."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 2 条正向触发 (deadline pressure, detail trap), 2 条负向诱饵 (exploratory learning, already-complete design), 1 条边界模糊 (low-cost DIY). 跨 skill 混淆测试区分 Never-Build vs Mental Prototype."
+}

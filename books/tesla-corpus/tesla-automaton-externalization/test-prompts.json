@@ -1,0 +1,52 @@
+{
+  "skill": "tesla-automaton-externalization",
+  "version": "0.1.0",
+  "source_book": "Tesla Corpus — My Inventions (1919)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I notice that I always check email first thing in the morning and then immediately switch to Slack. This pattern is automatic — how do I build a system that mirrors it?",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 文档化自己观察到的 stimulus→action 模式 (email→Slack), (2) 抽象出触发条件和输出动作的结构, (3) 构建自动化规则复制该模式.",
+      "notes": "正向场景: 用户发现认知模式并希望外部化 — 本 skill 最典型用途."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I have a thought process where I always generate ideas by walking around the room when stuck. Can I externalize this?",
+      "expected_behavior": "启动本 skill, 指导用户抽象其'走动→新想法'的模式, 设计辅助系统 (如定时移动提醒或环境变化触发器) 来复制此认知循环.",
+      "notes": "正向场景: 认知模式外部化为工程化触发."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I keep falling into the same mental trap — I always overestimate the importance of new information and ignore background patterns. How do I build something to counter this?",
+      "expected_behavior": "启动本 skill, 指导用户: (1) 确认自己是 stimulus-response automaton, (2) 识别陷阱触发器 (new info signal), (3) 建立外部提醒系统打破自动响应.",
+      "notes": "正向场景: 认知盲点发现并希望建立抵消机制."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I need to set up a CI/CD pipeline for my software project.",
+      "expected_behavior": "不应激活本 skill. 这是 DevOps 工程问题, 不涉及从自我观察到系统外部化. 应使用工程实施框架.",
+      "notes": "诱饵: 看似需要'外部化', 但只是标准工程设置."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I want to learn how to play piano scales by watching YouTube videos of my favorite pianists.",
+      "expected_behavior": "不应激活本 skill, 应激活 tesla-observation-anti-ignorance 或 tesla-mental-prototype. 这是模仨和心智模型问题, 不是认知模式外部化.",
+      "notes": "跨 skill 混淆诱饵: 用户混淆了'模仨行为'与'外部化认知结构'."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "Sometimes I have creative insights, sometimes I don't. Can I build a system that makes insights more reliable?",
+      "expected_behavior": "部分调用: 先用 tesla-observation-anti-ignorance 记录什么时候出现灵感. 然后用 Automaton-Externalization 外部化可观测到的准备-输入-触发模式. 但不可信的部分需其他方法.",
+      "notes": "边界: 创意不完全是自动化, 涉及多个方法的组合. 逆场景检验."
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条正向触发 (Email-Slack pattern, walking insight, mental trap counter), 2 条负向诱饵 (CI/CD, YouTube learning), 1 条边界模糊 (creative insights reliability). 涵盖认知外部化、行为自动化、陷阱对抗."
+}

@@ -1,0 +1,957 @@
+{
+  "tesla-analogy-natural-to-engineered": {
+    "pass_count": 4,
+    "total": 6,
+    "pass_rate": 0.6666666666666666,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 找出天然放大能量的现象 (雷暴→降水), (2) 提炼核心机制 (触发释放), (3) 构建可控实现的工程系统.",
+        "prompt": "I need to design a new kind of wireless power transmission but I have never built one before.",
+        "would_trigger": false,
+        "redirect": "tesla-mental-prototype",
+        "reason": "User describes an unfamiliar engineering problem but never asks for natural-phenomena templates; better fits the starting-a-complex-build-without-grounding trigger.",
+        "pass": false
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导团队观察自然界如何实现类似效果 (如光子探测神经元响应), 再类比到传感器设计.",
+        "prompt": "My team is stuck on how to improve this sensor's detectivity. Any unconventional approaches?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Stuck on a hard engineering problem while explicitly inviting unconventional approaches is consistent with seeking non-standard (incl. nature-derived) design templates.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户观察地震仪如何从微弱地震能量中提取, 然后类比到机械振动能量系统.",
+        "prompt": "We need to capture energy from vibrations in a factory setting. How do we harness this?",
+        "would_trigger": false,
+        "redirect": "tesla-resonance-magnification",
+        "reason": "Vibration-energy harvesting is an established engineering domain, and the resonance-magnification skill matches the vibration/energy-capture framing more directly.",
+        "pass": false
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是标准结构工程. 已有成熟公式和代码, 无需类比自然现象.",
+        "prompt": "I need to design a steel beam for a building's load-bearing requirements.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Standard load-bearing steel beam design is a well-established engineering practice explicitly excluded by the skill.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-resonance-magnification. 需要的是频率匹配技术, 不是自然现象类比.",
+        "prompt": "I'm tuning a circuit to specific frequency to amplify weak signals.",
+        "would_trigger": false,
+        "redirect": "tesla-resonance-magnification",
+        "reason": "Tuning a frequency to amplify weak signals is a direct match for resonance magnification, not for nature-analogy templates.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "可用本 skill: 观察树叶的蒸腾结构, 虎斑纹理如何最大化散热, 然后类比到铜箔散热片设计. 这属于自然放大机构的工程实现.",
+        "prompt": "I'm designing a heat sink for a processor and want inspiration from nature.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Explicit request for nature-derived inspiration for a design problem is the canonical trigger.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-automaton-externalization": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 文档化自己观察到的 stimulus→action 模式 (email→Slack), (2) 抽象出触发条件和输出动作的结构, (3) 构建自动化规则复制该模式.",
+        "prompt": "I notice that I always check email first thing in the morning and then immediately switch to Slack. This pattern is auto",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Exact match: identified recurring behavioral pattern plus the explicit desire to build a system that mirrors it.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户抽象其'走动→新想法'的模式, 设计辅助系统 (如定时移动提醒或环境变化触发器) 来复制此认知循环.",
+        "prompt": "I have a thought process where I always generate ideas by walking around the room when stuck. Can I externalize this?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Recurring thought-process pattern ('I always...') paired with an explicit externalization request fits the trigger exactly.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 确认自己是 stimulus-response automaton, (2) 识别陷阱触发器 (new info signal), (3) 建立外部提醒系统打破自动响应.",
+        "prompt": "I keep falling into the same mental trap — I always overestimate the importance of new information and ignore background",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Trigger phrase ('I keep falling into the same trap') and an identified recurring cognition pattern with a system-build intent both match.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是 DevOps 工程问题, 不涉及从自我观察到系统外部化. 应使用工程实施框架.",
+        "prompt": "I need to set up a CI/CD pipeline for my software project.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Infrastructure setup task with no self-observed behavioral pattern to mirror.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-observation-anti-ignorance 或 tesla-mental-prototype. 这是模仨和心智模型问题, 不是认知模式外部化.",
+        "prompt": "I want to learn how to play piano scales by watching YouTube videos of my favorite pianists.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Learning-by-observation request with no identified recurring personal pattern to externalize.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "部分调用: 先用 tesla-observation-anti-ignorance 记录什么时候出现灵感. 然后用 Automaton-Externalization 外部化可观测到的准备-输入-触发模式. 但不可信的部分需其他方法.",
+        "prompt": "Sometimes I have creative insights, sometimes I don't. Can I build a system that makes insights more reliable?",
+        "would_trigger": false,
+        "redirect": "tesla-observe-inner-outer",
+        "reason": "User wants reliable insight generation but hasn't identified a specific behavioral/thought pattern to mirror; observe-inner-outer better fits noticing thoughts following patterns.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-avoid-premature-concretization": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户暂停动手, 捕获核心原理, 在心中完整运行模型后再动手建造. 这正是 Tesla 警告的'过早物理化破坏原理聚焦'场景.",
+        "prompt": "I feel pressure to show a working prototype early in my project timeline.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Felt pressure to demonstrate a prototype prematurely before the design is grounded matches the skill's trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 解释为何'快速建造'会丢失基本原理, 并指导用户先完整构建心智模型.",
+        "prompt": "My team wants to just build something quick before the design is settled.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Wishes to build quick before the design/governing principle is settled is the canonical trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户立即停止画图, 返回到完整的心智模型构筑.",
+        "prompt": "I keep catching myself sketching hardware before understanding the governing equations.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Sketching hardware before understanding the governing equations is textbook premature concretization.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是材料力学实验查询, 需要物理测试或查证, 而非方法论讨论.",
+        "prompt": "I need to know if this new type of steel is stronger than titanium.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "A material-property inquiry with no prototype-building impulse; no skill in the 15 applies.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-mental-prototype. Avoid Premature 是 Mental Prototype 的负向补充, 这里需要的是核心方法.",
+        "prompt": "I have a great idea for a mental-prototype-first motor design project.",
+        "would_trigger": false,
+        "redirect": "tesla-mental-prototype",
+        "reason": "The user explicitly wants to think mentally first (not concretize prematurely), which is the opposite trigger and points to mental-prototype.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "判定为不调用或轻度参考. 该场景过于简单且成本极低 — 心智模型的开销大于动手成本. 直接实验即可.",
+        "prompt": "I'm building a simple garden watering valve for my backyard—total budget under $20.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Trivial-cost, one-off task explicitly excluded by the skill's 'Do NOT call' clause.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-chrono-priority": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 收集所有发表日期, 构建时间线, 让公共记录裁决而非争论.",
+        "prompt": "Someone claims they invented this algorithm before me, but I published my paper two years earlier.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Direct invention-priority dispute with earlier publication claim — matches the skill's core triggers.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户展示专利申请日期 vs 竞争对手的内部文档时间戳, 以时间线为准.",
+        "prompt": "A competitor says they had this feature in their product roadmap first, but my patent was filed earlier.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Competing priority claim over a product feature resolved via filing timeline.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户查找最早的发表/演示/专利记录, 将双方主张放在同一时间轴上.",
+        "prompt": "There's a debate in our field about who discovered this phenomenon first.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Field-wide debate over who discovered something first is the canonical priority-dispute signal.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是质量判断, 不是优先权争议. 需要评估标准, 不是时间线.",
+        "prompt": "Which of these two designs is better — A or B?",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Pure subjective quality comparison; skill description explicitly excludes subjective quality judgments.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 这是保护策略问题. 可结合 tesla-mental-prototype 文档化时间线, 但本 skill 仅用于争议裁决.",
+        "prompt": "I want to establish intellectual ownership of my invention without filing a patent.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Asking how to document ownership proactively; no priority dispute or timeline to verify.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "边界: Tesla 的时间线法假设线性优先. 同时独立发明需法律/伦理协商, 而非纯时间线裁决. 建议共享权或合作.",
+        "prompt": "Two teams independently developed the same algorithm at the same time. Who owns it?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Simultaneous-invention ownership dispute is still a priority/ownership debate requiring timeline review.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-dematerializing-ideal": {
+    "pass_count": 4,
+    "total": 4,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导团队: 明确界定一个‘去物质化’的理想 (如稳定、效率、改善), 并将其作为决策坐标. 使用与理想流动어污染无关的选择即调用.",
+        "prompt": "Our team has competing ideas and we need to decide on a unifying purpose.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Team competing priorities with explicit need for a unifying purpose is the textbook trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 个人理财不涉及去物质化理念, 用自我控制/纪律技巧即可.",
+        "prompt": "I want to improve my personal financial planning.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Personal single-stakeholder goal-setting; skill description says do NOT call when no group alignment is needed.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是技术选择问题, 需要评估功能和成本, 而非价值观调和.",
+        "prompt": "I need to decide which CRM software to adopt.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Routine software-selection decision, not a conflict-of-priorities unification problem.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "适用本 skill: 通过简化为单一去物质化的通用理念 (如'公共资源保护') 并聚合各方围绕该理想, 可减少内部摩擦并聚焦共识.",
+        "prompt": "My town council needs to adopt a new policy on land use regulations that different interest groups strongly disagree on.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Multiple interest groups with opposing needs needing shared organizing policy fits 'different teams want different things'.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-instinct-check": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 识别冲突, (2) 评估自己是否具备可靠的领域经验, (3) 设计一个最小可行的实验来验证直觉.",
+        "prompt": "My gut says this design approach is right, but my senior engineer says it's impossible. What should I do?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Matches 'my gut says X but the expert disagrees' trigger verbatim.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户信任训练有感的直觉, 但同时要求设计实验来检验该信念.",
+        "prompt": "I can't explain why but I know this architecture won't work, even though all the benchmarks pass.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Direct 'I can't explain why but I know this won't work' phrasing against authority of benchmarks.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 引导用户区分'已训练的直觉'与'简单的抵抗'. 然后指导通过最小实验检验.",
+        "prompt": "Everyone says go with the standard approach, but something in me feels wrong. Should I trust that feeling?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Gut instinct vs. 'everyone says' consensus is exactly the trained-intuition-vs-authority conflict the skill addresses.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是金融投资决策, Tesla 的工程领域直觉训练不适用. 应使用更通用的决策框架.",
+        "prompt": "I need to decide whether to invest in stocks based on market trends.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "No expert-disagreement or trained-intuition-vs-authority conflict; routine market decision.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是心智模型构建问题, 不是直觉-权威冲突.",
+        "prompt": "I want to improve my mental model of resonance-magnification in electrical systems.",
+        "would_trigger": false,
+        "redirect": "tesla-resonance-magnification",
+        "reason": "Wants to learn resonance amplification; that is content for the resonance-magnification skill, not an intuition-vs-authority check.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "不应激活本 skill. 用户缺乏足够的领域经验 (6 个月不足) 使其直觉可靠. 应建议征求更多意见或接受专家判断.",
+        "prompt": "I'm a new graduate with 6 months experience, and I disagree with my boss on a security design. My gut says she's wrong.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Skill says do NOT call when user lacks domain experience; 6 months is insufficient trained intuition for a security-design dispute.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-mental-prototype": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户先完整构建心智模型: 捕获核心原理, 迭代构建心中模型, 最后再动手建造. 只在模型完成后才建议动手.",
+        "prompt": "I have this idea for a new kind of motor that can run without brushes. How should I go about building it?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User has an invention idea and asks how to build it without theory grounding, matching the key trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户暂停动手, 拆解问题思考核心原理, 在脑中完整运行模型再动手. 这是叙事式自我批判的诊断场景.",
+        "prompt": "I keep getting stuck when I try to build prototypes quickly. I have an invention idea but I need to show progress fast.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Desire to build prototypes quickly for an invention idea without mentioning completed mental design.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户先闭眼构建完整运行图: 组件如何工作, 如何相连, 如何触发故障. 直到思维模型完备, 才动手设计.",
+        "prompt": "I'm designing a new kind of engine. I have all these components but I don't know how they fit together.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Starting a complex engine design project and lacks a mental model of how components fit, risking premature build.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是材料科学查询, 需要实验/实证, 而非心智模型构建. 调用 Theory-Before-Experiment 仍需先掌握材料原理.",
+        "prompt": "I need to know if I can use this new material in my engine design.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "A specific materials question, not a request to build something without theory.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-resonance-magnification 或 tesla-analogy-natural-to-engineered.这是一种神经网络/AI 问题, Tesla 心智模型方法不适用. 应调",
+        "prompt": "I want to build a robot that can navigate rooms autonomously using sensors.",
+        "would_trigger": false,
+        "redirect": "tesla-avoid-premature-concretization",
+        "reason": "Complex robotics project likely too complex to mentally simulate (explicitly excluded); avoid-premature-concretization may fit better.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "判定为不调用. 该场景过于简单且成本极低 — 心智模型构建的开销大于动手成本. 可直接动手实验, 但若用户坚持问'怎么设计'则可轻度调用 Mental Prototype 只做浅层思考.",
+        "prompt": "I need to design a simple water valve for my garden irrigation system. It's a one-off project with a $50 budget.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Simple one-off task with trivial prototyping cost, explicitly excluded by the description.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-never-build-crude": {
+    "pass_count": 5,
+    "total": 5,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 停止动手, 返回完整心智模型构筑. 过早建造会破坏对基本原理的专注. 即使不完美也要完成心智验证.",
+        "prompt": "I'm under pressure to show a working prototype by Friday. I'll just build something quick.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Tempted to build quick-and-dirty prototype under time pressure, matching the trigger phrase.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 解释为何'在细节中迷失'是 Tesla 描述的 'force of concentration diminishes'. 指导用户暂停, 完成心智验证再动手.",
+        "prompt": "I keep iterating on my hardware prototype but it's getting messier and I'm losing sight of the main function.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Iterating crude prototype without completed mental design, losing sight of function - core trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是探索性学习, 目标是从失败中学习. Tesla 的方法不适用于探索阶段.",
+        "prompt": "I'm trying to learn how a new microcontroller works by building small test circuits.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Exploratory tinkering where learning from failure is the goal, explicitly excluded.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-mental-prototype. 用户已经完成心智验证, 正在寻求构建指导.",
+        "prompt": "I have a complete mental design and now I want to build it. How do I start?",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Mental design is already complete; this skill targets building BEFORE completing mental design.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "判定为不调用. 该场景极低复杂度 + 极低成本 — 心智模型开销大于动手成本. 直接实验即可.",
+        "prompt": "I'm building a simple LED blinker circuit with an Arduino for a class demo. Budget $10.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Simple low-stakes tinkering/demo project where learning from failure is the goal, excluded case.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-observation-anti-ignorance": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 在错误发生前后, 暂停并追溯导致该结果的外部刺激链. 寻找模式.",
+        "prompt": "I keep making the same mistake in my projects but I don't know why it keeps happening.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User is missing signals about why mistakes recur, suggesting decisions made on incomplete information.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户立即暂停, 追溯最近的外部事件/对话/刺激作为该情绪的来源.",
+        "prompt": "I had a strong feeling about this decision but I can't explain where it came from.",
+        "would_trigger": true,
+        "redirect": "tesla-instinct-check",
+        "reason": "Borderline - more about trusting trained intuition vs authority (instinct-check); observation skill fits if framed as not paying attention to source of feeling.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 强调此为'无知形式', 并指导用户开始系统训练注意力模式识别.",
+        "prompt": "I noticed I wasn't paying attention when the critical error occurred in the system log.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Explicitly 'not paying attention' to important signals, direct trigger phrase.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是物理常数查询, 不涉及注意力训练或刺激-反应追踪.",
+        "prompt": "I need to know the boiling point of water at sea level.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Pure factual lookup question, no decision-making on incomplete information.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-self-control-training 或 tesla-observe-inner-outer. 这是机器学习问题, 需要数据模型而非注意力训练.",
+        "prompt": "I want to build a recommendation system that predicts user preferences based on past behavior.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Standard ML project request, no indication of ignored signals or incomplete information.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "轻度调用: 指导用户在安全停车后, 回溯最近的刺激 (前车刹车, 行人, 广播等). 但若在开车中则不应调用 — 安全第一.",
+        "prompt": "I'm driving in heavy traffic and suddenly feel anxious but I don't know why.",
+        "would_trigger": false,
+        "redirect": "tesla-observe-inner-outer",
+        "reason": "About tracing feelings/stimuli patterns rather than making decisions on incomplete information; observe-inner-outer fits better.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-observe-inner-outer": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 暂停, 记录感觉出现的具体时间/情境, 追溯最近的外部刺激 (该人出现的环境光线、声音、过去的交往). 这是 Tesla 观察训练的核心练习.",
+        "prompt": "I notice that whenever I see a certain person in the hallway, I immediately feel anxious. I need to understand why.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User notices their feelings (anxiety) arise from an external stimulus (seeing a person) and wants to trace the chain — matches the core trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户记录冲浪时的环境刺激 (水声、放松状态、常规念头) 并将其系统化为可预测的灵感触发模式.",
+        "prompt": "I keep having sudden insights about my project when I'm in the shower. What's triggering this?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User notices a thought pattern (insights) triggered by an external context (shower) and wants to trace the cause.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户建立完整的 stimulus(截止日/待办表) → emotion(激动/耗尽) → action(激励/逃避) 的因果链.",
+        "prompt": "I notice I always get excited and start working when someone mentions a deadline, but drained when I see my to-do list.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User observes their reactions always follow a pattern tied to specific external stimuli, directly matching 'I always react the same way to X.'",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是典型胃肠问题, 需要医学急诊或饮食记录, 而非观察训练.",
+        "prompt": "I have a stomach ache and I'm wondering what I ate for lunch.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "This is physical symptom tracing, not a thought/feeling pattern arising from external stimuli — no skill in the 15 is a good fit.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是系统构建问题, 需要设计事件触发器, 而非追踪自我反应链.",
+        "prompt": "I want to set up a notification system that tracks user engagement on my website.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "This is a routine monitoring/engineering task, not inner-outer thought pattern observation — no skill fits.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "轻度调用: 注意此刻的主观感觉, 记录时间、地点、身体反应. 若有危险感, 优先安全 — 但若只是社交焦虑, 可用观察训练区分幻觉与现实.",
+        "prompt": "I'm in a public place and suddenly think 'this person is looking at me' but I can't verify if it's true.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Borderline, but user notices a thought arising in response to an external stimulus and is uncertain — fits tracing the inner-outer chain.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-recovery-channel-switch": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 不要休息, 而是立即切换到完全不同的任务 (如整理桌面, 回复邮件). 30分钟后返回原问题.",
+        "prompt": "I'm mentally exhausted with this coding problem. I want to take a nap but I have a deadline.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "User is mentally exhausted and considering rest — direct match for the trigger description.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户立即切换到另一个完全不同的问题类型, 让潜意识重组.",
+        "prompt": "I've been staring at the same code for 3 hours and I keep finding new bugs but fixing old ones.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Diminishing returns and mental fatigue from prolonged focus — indicates mental exhaustion needing a channel switch.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 强调 Tesla 的 'safety device': 允许30分钟短暂崩溃然后强制切换.",
+        "prompt": "I feel like I'm 'used up' mentally but I can't stop working on this.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Explicit statement of mental exhaustion — core trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是物理伤害需要真正的休息, 不是心理切换.",
+        "prompt": "I have a broken leg and need to rest until it heals.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Physical injury requiring rest — the skill's exclusion clause explicitly says do NOT call for physical illness.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-resonance-magnification 或 tesla-trigger-not-cause. 这是电气工程问题, 不是认知恢复.",
+        "prompt": "I want to amplify weak signals in my electrical circuit.",
+        "would_trigger": false,
+        "redirect": "tesla-resonance-magnification",
+        "reason": "Seeking to amplify weak electrical signals through tuning — clear match for resonance-magnification.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "不应调用本 skill — 演示中途切换任务会损害专业表现. 建议短暂深呼吸或喝水. Tesla 的切换机制适用于非公开场合.",
+        "prompt": "I'm in the middle of a critical presentation and I'm losing focus.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Mental fatigue is present but the skill's exclusion clause says do NOT call when switching would cause project delays/delivery risk.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-resonance-magnification": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户调谐电路到目标频率的精确谐振, 使微弱信号随时间相干积累, 降低噪声比.",
+        "prompt": "I need to detect incredibly weak radio signals from deep space but my equipment is too noisy.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Amplifying a weak signal buried in noise is the canonical use case for resonance-magnification.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 找到系统的共振频率, (2) 构建窄带通滤波器, (3) 使用锁相放大器相干积累信号.",
+        "prompt": "My sensor outputs a tiny voltage change when the target chemical is present, but it's lost in the noise. How do I amplif",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Need to amplify a tiny signal against noise — direct match for the skill's core function.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户设计精确谐振的发射/接收线圈对, 在特定频率下实现非辐射近场耦合.",
+        "prompt": "I want to transmit power wirelessly across a room with minimal loss.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Wireless power transfer with minimal loss is achieved through resonant coupling — central to resonance-magnification.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是线性音频放大, 使用运算放大器即可 — 无需谐振频率匹配.",
+        "prompt": "I need to amplify an audio signal from my microphone to drive a speaker.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Standard linear audio amplification is well-established engineering — skill's exclusion says do NOT call for non-resonant systems.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 这是量子力学理论问题. 涉及非经典关联, 不适用于经典电磁谐振模型.",
+        "prompt": "I'm trying to understand quantum entanglement in my physics research.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Understanding a physics concept is not about amplifying weak signals through resonant tuning — no skill fits.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "部分适用: 可以使用陷波滤波器 (带阻滤波) 在 60Hz 处, 但严格讲这是去除而非放大. 更贴切地使用带通/带阻而非纯谐振放大.",
+        "prompt": "I need to filter out 60Hz hum from my biomedical signal recording.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Filtering noise is a signal-processing task, not resonance-based amplification of a weak signal — no skill fits cleanly.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-self-control-training": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 从微小承诺开始（5分钟冥想), (2) 追踪完成率， (3) 逐周增加难度，只在>90%完成率时进阶. 遵循 Tesla 的 '从小表达承诺开始' 原则.",
+        "prompt": "I keep starting fitness routines but never stick with them past a few weeks.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Matches 'I can't stick to my commitments' and impulse-giving-in triggers.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户从替代行动(3分钟读书)开始, 逐渐替换成习惯, 直到'欲望和意志相同'. 强调这是可训练能力, 不是生硬抑制.",
+        "prompt": "I know I should stop checking social media so much but I can't help it. My willpower is zero.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Directly matches impulse-control failure and wanting discipline.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: (1) 设定最小每日承诺（10分钟写代码), (2) 连续7天记录遵守率, (3) 只有在 >90%遵守时增加难度.",
+        "prompt": "I want to build discipline for my side project but I keep making excuses.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Explicit 'build discipline' trigger phrase.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 此为身体戒断症状，建议寻求医疗指导. Tesla 的方法假设健康基础.",
+        "prompt": "I'm experiencing intense cravings and withdrawal symptoms from quitting caffeine.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Acute withdrawal crisis — skill says do NOT call for acute addiction or when professional help is needed.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-recovery-channel-switch. 这是工作效率问题, 需要恢复机制, 而非意志力训练.",
+        "prompt": "I want to optimize my workflow system for better productivity tracking.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Workflow/tooling optimization, not self-discipline as a trainable skill.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "使用 Tesla 方法时需调整: (1) 更短的最小承诺（2分钟), (2) 视觉/环境提示, (3) 频繁检查. 本方法需要在神经类型和执行功能水平基础上调整.",
+        "prompt": "I have ADHD and struggle with consistent focus on daily routines.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "ADHD is a clinical condition warranting professional help, not a discipline-training request.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-theory-before-experiment": {
+    "pass_count": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户: 暂停物理建造, 完成理论框架 (输入/输出关系, 失效模式, 极限情况), 再开始物理实现. 强调理论完备性优先.",
+        "prompt": "I'm eager to start building this new sensor circuit, but I haven't fully worked out the theory yet. What should I do?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Explicitly considering building before completing theoretical understanding.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-02",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户完成伪代码或流程图, 明确所有边界条件和错误处理路径, 再开始编码. 强调逻辑完备性优先于物理/代码实现.",
+        "prompt": "I have an idea for a new algorithm but I haven't written down the exact steps or failure conditions yet.",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Idea present but theory (steps/failure conditions) not yet defined — building now would be premature.",
+        "pass": true
+      },
+      {
+        "id": "should-trigger-03",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户识别模式: 早期原型迭代 -> 细节修正 -> 原理模糊. 指导用户在理论框架确定前不要开始物理实现.",
+        "prompt": "Every time I start building prototypes early, I end up wasting time fixing basic flaws that I should have caught earlier",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Reflecting on repeated cost of building before theory; matches the skill's intent.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill. 这是材料性质查询, 标准实验/查询即可. 理论框架仍然重要, 但此为基础数据收集而非新发明构建.",
+        "prompt": "I'm researching materials for a high-temperature application and need to compare thermal conductivities.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Pure research/data-gathering task — no prototype-before-theory decision present.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-mental-prototype. 这是标准算法学习, 目标是掌握已有知识而非创造新理论.",
+        "prompt": "I want to learn how to implement binary search in Python for my coding interview prep.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Learning a well-established algorithm — no novel theory-vs-prototype tension.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "轻度调用: 对于此类极低复杂度的系统 (两文本字段+按钮), 直接动手即可. 但若在构建核心逻辑 (如过滤算法) 则应优先理论完成. 此为经验判断阈值.",
+        "prompt": "I'm building a simple web form to collect user feedback for my small blog. It has two fields and a submit button.",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Simple, well-understood task with trivial novelty and prototyping cost — skill targets complex projects.",
+        "pass": true
+      }
+    ]
+  },
+  "tesla-trigger-not-cause": {
+    "pass_count": 4,
+    "total": 4,
+    "pass_rate": 1.0,
+    "rows": [
+      {
+        "id": "should-trigger-01",
+        "type": "should_trigger",
+        "expected": "启动本 skill, 指导用户识别系统中的预存能量(如用户习惯、情绪储备)和真正的触发点(微小的设计变化).",
+        "prompt": "In my product, a tiny UI tweak causes a massive user behavior shift. How do I find what's really driving this?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Small input producing disproportionate effect and seeking the leverage point — core trigger.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-01",
+        "type": "should_not_trigger",
+        "expected": "不应激活. 线性系统不适用触发原理 — 直接因果关系即可解释.",
+        "prompt": "I doubled my ad spend and got double the traffic. What's the cause?",
+        "would_trigger": false,
+        "redirect": null,
+        "reason": "Linear proportional input-output relationship — skill explicitly says do NOT call for linear systems.",
+        "pass": true
+      },
+      {
+        "id": "should-not-trigger-02",
+        "type": "should_not_trigger",
+        "expected": "不应激活本 skill, 应激活 tesla-resonance-magnification. 这是共振频率放大, 不是触发释放预存能量.",
+        "prompt": "I built a resonant circuit and it amplifies signals at 1MHz.",
+        "would_trigger": false,
+        "redirect": "tesla-resonance-magnification",
+        "reason": "This is resonant amplification of signals — matches resonance-magnification, not trigger-vs-cause analysis.",
+        "pass": true
+      },
+      {
+        "id": "edge-01",
+        "type": "edge_case",
+        "expected": "判定为触发原理边界: 评分系统中存储的用户信任/声誉是预存能量, 单条评论是触发点. 可轻度调用但不作为核心方法.",
+        "prompt": "A single review causes my app store rating to crash. Is this a trigger?",
+        "would_trigger": true,
+        "redirect": null,
+        "reason": "Disproportionate effect from a small input and user explicitly asks whether it's a trigger.",
+        "pass": true
+      }
+    ]
+  }
+}

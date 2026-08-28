@@ -1,0 +1,28 @@
+# CODEOWNERS
+
+# The Skill Engineering Stack is maintained by the core team.
+# All contributors must follow the project's isolation and provenance principles.
+
+# Default owners for everything
+*       @forsythe
+
+# Ontology files
+ontology/   @forsythe
+
+# Core compiler specification
+SKILL.md    @forsythe
+nuwa/SKILL.md    @forsythe
+cangjie/SKILL.md @forsythe
+darwin/SKILL.md  @forsythe
+composition/SKILL.md @forsythe
+
+# CI/CD
+.github/    @forsythe
+
+# Documentation
+README.md   @forsythe
+INSTALL.md  @forsythe
+CONTRIBUTING.md @forsythe
+CODE_OF_CONDUCT.md @forsythe
+SECURITY.md @forsythe
+CITATION.cff @forsythe

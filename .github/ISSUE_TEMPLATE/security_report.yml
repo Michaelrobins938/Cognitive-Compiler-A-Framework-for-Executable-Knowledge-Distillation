@@ -1,0 +1,47 @@
+---
+name: Security Report
+about: Report a security vulnerability privately
+title: "[Security]: "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🔒 **Please read our [Security Policy](SECURITY.md) before submitting.**
+        We take security seriously and will respond promptly.
+  - type: textarea
+    id: description
+    attributes:
+      label: Vulnerability Description
+      description: A clear description of the security issue.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+      description: What could an attacker achieve with this vulnerability?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: How to trigger the vulnerability.
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested Mitigation (Optional)
+      description: If you have ideas for a fix, share them here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Agreement
+      description: Confirm that this is a genuine security issue.
+      options:
+        - label: I have privately disclosed this to the maintainers first
+          required: true

@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+
+message: "If you use this work in your research, please cite it using the metadata provided in this file."
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.1234567"  # Replace with actual DOI when assigned
+
+repository-code: "https://github.com/forsythe/Cognitive-Compiler-Skill"
+repository-artifact: "https://github.com/forsythe/Cognitive-Compiler-Skill"
+
+title: "Skill Engineering Stack: Generative Model Compiler"
+version: 5.5.0
+
+type: software
+
+authors:
+  - given-names: Forsythe
+    family-names: ""
+    orcid: ""
+
+date-released: 2025-01-01
+
+description: >
+  A multi-pass compiler that transforms natural-language sources (books, person-corpora, papers)
+  into formal, typed, executable generative models with machine-verifiable provenance.
+  Grounded in a formal calculus with an axiomatic ontology, a metric space over generators,
+  and a predicate language (GML) for invariants.
+
+keywords:
+  - compiler
+  - generative-model
+  - formal-methods
+  - knowledge-extraction
+  - ontology
+  - verification
+  - nlp
+  - machine-learning
+  - cognitive-science
+
+license: MIT
+
+code-of-conduct: "https://github.com/forsythe/Cognitive-Compiler-Skill/blob/main/CODE_OF_CONDUCT.md"
+
+contact:
+  - name: Forsythe
+    email: forsythe@github.com
+    url: "https://github.com/forsythe"
+
+doi: "10.5281/zenodo.1234567"

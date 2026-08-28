@@ -36,7 +36,23 @@ Desktop.ini
 # Environment variables
 .env
 .env.local
+*.local
 
 # Temporary / scratch
 *.tmp
 *.bak
+
+# Generated artifacts (pipeline outputs)
+GENERATED/
+FULL_REPORT.md
+PIPELINE_STATE.md
+EVIDENCE_GRAPH.yaml
+GMIR-H.yaml
+GMIR-L.yaml
+evolution_archive.yaml
+leverage_points.yaml
+
+# Test outputs
+test-results.md
+test-prompts.json
+test-outputs/

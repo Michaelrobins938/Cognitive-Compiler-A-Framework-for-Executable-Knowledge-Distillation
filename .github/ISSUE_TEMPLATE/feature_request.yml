@@ -1,0 +1,50 @@
+---
+name: Feature Request
+about: Suggest a new feature or enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new feature!
+  - type: input
+    id: title
+    attributes:
+      label: Feature Title
+      description: A clear and concise title for the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A detailed description of the feature you'd like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Why is this feature needed? What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Implementation
+      description: If you have ideas on how to implement this, describe them here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: layer
+    attributes:
+      label: Affected Layer(s)
+      description: Which layer(s) of the compiler would this affect?
+      options:
+        - label: Layer 0 — Ontology
+        - label: Layer 1 — Nuwa (Cognitive Extractor)
+        - label: Layer 2 — Cangjie (Generative Extractor)
+        - label: Layer 3 — Darwin (Evolutionary Optimizer)
+        - label: Layer 4 — Composition
+        - label: Cross-cutting (CI, docs, tooling)

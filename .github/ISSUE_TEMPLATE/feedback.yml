@@ -1,0 +1,37 @@
+---
+name: Open Source Feedback
+about: Tell us how to improve this project
+title: "[Feedback]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome your feedback! Let us know how we can improve.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feedback Category
+      description: What area would you like to improve?
+    options:
+      - Documentation
+      - User Experience
+      - Performance
+      - Features
+      - Other
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your Feedback
+      description: Please share your thoughts, suggestions, or observations.
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: Contact Information (Optional)
+      description: If you'd like to discuss further, leave your contact info.
+    validations:
+      required: false

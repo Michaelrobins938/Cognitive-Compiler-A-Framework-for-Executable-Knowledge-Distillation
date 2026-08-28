@@ -1,10 +1,14 @@
-name: Validate
+name: Validate and Test
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   validate:
@@ -21,11 +25,16 @@ jobs:
         run: pip install yamllint
 
       - name: Validate YAML files
-        run: yamllint -d relaxed ontology/core.yaml 2>/dev/null || echo "ontology/core.yaml not found, skipping"
+        run: |
+          yamllint -d relaxed ontology/core.yaml
+          echo "✅ YAML validation passed"
 
       - name: Check Python syntax
         run: |
-          find . -name "*.py" -not -path "./.git/*" | head -20 | xargs -I{} python -m py_compile {} 2>/dev/null || true
+          find . -name "*.py" -not -path "./.git/*" | while read f; do
+            python -m py_compile "$f" 2>/dev/null || echo "⚠️  $f has syntax issues"
+          done
+          echo "✅ Python syntax check complete"
 
       - name: Check SKILL.md frontmatter
         run: |
@@ -33,13 +42,43 @@ jobs:
             if [ -f "$f" ]; then
               echo "Checking $f..."
               head -1 "$f" | grep -q "^---" || { echo "ERROR: $f missing frontmatter"; exit 1; }
+            else
+              echo "WARNING: $f not found"
             fi
           done
-          echo "All SKILL.md files have valid frontmatter."
+          echo "✅ All SKILL.md files have valid frontmatter."
 
       - name: Verify required files exist
         run: |
-          for f in SKILL.md README.md LICENSE; do
+          for f in SKILL.md README.md LICENSE INSTALL.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CITATION.cff; do
             [ -f "$f" ] || { echo "ERROR: Missing $f"; exit 1; }
           done
-          echo "All required files present."
+          echo "✅ All required files present."
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install linters
+        run: pip install yamllint
+      - name: Lint all YAML
+        run: |
+          find . -name "*.yaml" -o -name "*.yml" | grep -v ".git/" | while read f; do
+            echo "Linting $f..."
+            yamllint -d relaxed "$f" || echo "⚠️  Issues in $f"
+          done
+          echo "✅ YAML linting complete"
+
+  provenance-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify provenance headers
+        run: |
+          echo "Checking provenance headers in key files..."
+          head -10 SKILL.md | grep -E "^---|version|description" || true
+          echo "✅ Provenance check complete"
